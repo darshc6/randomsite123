@@ -1,15 +1,15 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Work with NEXTEON Labs to design and build an iOS app, website, or AI-enabled product. Product strategy, UI/UX, development, and launch in one focused team.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9ff">
   <title>NEXTEON Labs</title>
+  <meta name="description" content="Work with NEXTEON Labs on a business website, startup idea, iOS app, web product, or existing product. Explore a clear path from idea to launch.">
   <link rel="canonical" href="https://nexteonlabs.com/start-project/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="iOS App & Website Development | Work with NEXTEON Labs">
-  <meta property="og:description" content="From product strategy and UI/UX to iOS apps, websites, and AI features, NEXTEON helps founders and teams build what comes next.">
+  <meta property="og:title" content="Work with NEXTEON Labs | Websites, Apps & Product Design">
+  <meta property="og:description" content="Choose the path that fits your project. NEXTEON Labs helps businesses and founders design, build, and improve digital products.">
   <meta property="og:url" content="https://nexteonlabs.com/start-project/">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">
@@ -18,313 +18,250 @@
     "@type": "WebPage",
     "@id": "https://nexteonlabs.com/start-project/#webpage",
     "url": "https://nexteonlabs.com/start-project/",
-    "name": "iOS App & Website Development | Work with NEXTEON Labs",
-    "description": "NEXTEON Labs designs and builds iOS apps, websites, UI/UX, and practical AI solutions.",
-    "publisher": {"@id": "https://nexteonlabs.com/#organization"},
-    "mainEntity": {
-      "@type": "ItemList",
-      "itemListElement": [
-        {"@type": "ListItem", "position": 1, "item": {"@type": "Service", "name": "iOS app design and development", "provider": {"@id": "https://nexteonlabs.com/#organization"}}},
-        {"@type": "ListItem", "position": 2, "item": {"@type": "Service", "name": "Website and web app development", "provider": {"@id": "https://nexteonlabs.com/#organization"}}},
-        {"@type": "ListItem", "position": 3, "item": {"@type": "Service", "name": "UI/UX and product design", "provider": {"@id": "https://nexteonlabs.com/#organization"}}},
-        {"@type": "ListItem", "position": 4, "item": {"@type": "Service", "name": "Local AI features and automation", "provider": {"@id": "https://nexteonlabs.com/#organization"}}}
-      ]
-    }
+    "name": "Work with NEXTEON Labs",
+    "description": "NEXTEON Labs helps businesses and founders build websites, iOS apps, web products, and useful AI features.",
+    "publisher": {"@id": "https://nexteonlabs.com/#organization"}
   }
   </script>
   <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest" defer></script>
-  <style>
-    :root {
-      --ink: #111111;
-      --muted: #62636b;
-      --blue: #0047ff;
-      --orange: #ff4d00;
-      --yellow: #ffe600;
-      --line: rgba(17, 17, 17, .12);
-      --ease: cubic-bezier(.16, 1, .3, 1);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-    body { margin: 0; color: var(--ink); background: #fff; font-family: 'Outfit', sans-serif; overflow-x: hidden; }
-    a { color: inherit; }
-    button { font: inherit; }
-    .grid, .ambient { position: fixed; inset: 0; pointer-events: none; }
-    .grid { z-index: -1; background-image: linear-gradient(#f0f0f0 1px, transparent 1px), linear-gradient(90deg, #f0f0f0 1px, transparent 1px); background-size: 40px 40px; opacity: .8; }
-    .ambient { z-index: -2; overflow: hidden; background: white; }
-    .ambient::before, .ambient::after { content: ''; position: absolute; width: 58vw; aspect-ratio: 1; border-radius: 50%; filter: blur(75px); opacity: .36; }
-    .ambient::before { top: -23vw; left: -20vw; background: radial-gradient(circle, #dceaff, transparent 70%); }
-    .ambient::after { top: 24vh; right: -25vw; background: radial-gradient(circle, #ffe1d5, transparent 70%); }
-    .mono { font-family: 'Space Mono', monospace; text-transform: uppercase; letter-spacing: .055em; }
-    .site-header { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,.75); border-bottom: 1px solid rgba(0,0,0,.07); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
-    .nav { width: min(1440px, calc(100% - 8vw)); min-height: 78px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .logo { font-size: 1.42rem; font-weight: 800; letter-spacing: -.075em; text-decoration: none; white-space: nowrap; }
-    .logo sup { font-family: 'Space Mono', monospace; font-size: .42rem; font-weight: 400; letter-spacing: 0; position: relative; top: -.85em; margin-left: 3px; }
-    .nav-links { list-style: none; display: flex; align-items: center; gap: clamp(18px, 3vw, 48px); margin: 0; padding: 0; }
-    .nav-links a { text-decoration: none; font-size: .91rem; font-weight: 500; transition: color .2s; }
-    .nav-links a:hover, .nav-links a:focus-visible { color: var(--blue); }
-    .nav-links a[aria-current="page"] { color: var(--blue); }
-    .menu-button { display: none; border: 1px solid var(--line); background: white; border-radius: 50%; width: 42px; height: 42px; align-items: center; justify-content: center; cursor: pointer; }
-    .menu-button svg { width: 21px; height: 21px; }
-    .shell { width: min(1380px, calc(100% - 8vw)); margin-inline: auto; }
-    .eyebrow { color: var(--blue); font-size: .7rem; font-weight: 700; }
-    .hero { min-height: min(700px, calc(100svh - 78px)); padding: clamp(44px, 5vw, 72px) 0 70px; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: clamp(40px, 6vw, 100px); }
-    .hero h1 { max-width: 860px; margin: 24px 0 28px; font-size: clamp(4.3rem, 8.1vw, 9.2rem); line-height: .91; font-weight: 700; letter-spacing: -.092em; }
-    .hero h1 span { color: var(--blue); }
-    .hero-copy { max-width: 610px; color: #4e5058; font-size: clamp(1.1rem, 1.5vw, 1.38rem); line-height: 1.53; }
-    .hero-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 36px; }
-    .pill { display: inline-flex; align-items: center; justify-content: center; gap: 13px; min-height: 54px; padding: 15px 24px; border-radius: 999px; text-decoration: none; font-weight: 600; line-height: 1; transition: transform .35s var(--ease), background .35s var(--ease), box-shadow .35s var(--ease); }
-    .pill svg { width: 18px; height: 18px; }
-    .pill-dark { background: var(--ink); color: white; box-shadow: 0 12px 28px rgba(0,0,0,.12); }
-    .pill-dark:hover { background: var(--blue); transform: translateY(-3px); box-shadow: 0 18px 34px rgba(0,71,255,.18); }
-    .pill-blue { background: var(--blue); color: white; box-shadow: 0 12px 28px rgba(0,71,255,.16); }
-    .pill-blue:hover { background: var(--ink); transform: translateY(-3px); box-shadow: 0 18px 34px rgba(0,0,0,.17); }
-    .hero-art { position: relative; min-width: 0; aspect-ratio: 1 / 1.04; display: grid; place-items: center; isolation: isolate; }
-    .hero-art::before { content: ''; position: absolute; width: 85%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0%, #eaf1ff 36%, #c8d9ff 62%, #ffdccd 85%); filter: blur(15px); opacity: .8; z-index: -1; animation: breathe 8s ease-in-out infinite alternate; }
-    .orbit { position: absolute; width: 86%; aspect-ratio: 1; border: 1px dashed rgba(0,71,255,.29); border-radius: 50%; animation: rotate 45s linear infinite; }
-    .orbit::before { content: ''; position: absolute; top: 13%; left: 12%; width: 11px; height: 11px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 8px rgba(255,77,0,.13); }
-    .orbit-two { width: 62%; border-color: rgba(0,0,0,.16); animation-direction: reverse; animation-duration: 33s; }
-    .orbit-two::before { background: var(--blue); box-shadow: 0 0 0 8px rgba(0,71,255,.13); }
-    .project-object { width: 61%; aspect-ratio: .89; border: 1px solid rgba(0,0,0,.13); border-radius: 31px; box-shadow: 0 36px 95px rgba(38,70,132,.19), inset 0 1px 0 rgba(255,255,255,.9); background: rgba(255,255,255,.76); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); padding: 6%; transform: rotate(-8deg); animation: hover 7s ease-in-out infinite; }
-    .object-top { display: flex; gap: 5px; }
-    .object-top span { width: 7px; height: 7px; border-radius: 50%; background: #c9d4ec; }
-    .object-top span:first-child { background: var(--orange); }
-    .object-canvas { height: 76%; display: grid; place-items: center; margin-top: 12%; border-radius: 19px; background: var(--blue); overflow: hidden; position: relative; }
-    .object-canvas::before, .object-canvas::after { content: ''; position: absolute; border: 1px solid rgba(255,255,255,.32); border-radius: 50%; width: 110%; aspect-ratio: 1; }
-    .object-canvas::after { width: 70%; }
-    .object-star { font-size: clamp(6rem, 15vw, 13rem); line-height: 1; color: var(--yellow); transform: rotate(9deg); font-weight: 300; position: relative; z-index: 1; }
-    .float-label { position: absolute; z-index: 2; padding: 11px 14px; background: rgba(255,255,255,.88); border: 1px solid rgba(0,0,0,.1); border-radius: 12px; box-shadow: 0 12px 32px rgba(37,63,110,.09); backdrop-filter: blur(14px); font-size: .63rem; line-height: 1.4; white-space: nowrap; }
-    .label-one { top: 8%; right: 0; transform: rotate(5deg); }
-    .label-two { bottom: 16%; left: -1%; transform: rotate(-6deg); }
-    .float-label b { color: var(--blue); }
-    .ticker { overflow: hidden; background: var(--yellow); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); transform: rotate(-1.2deg) scale(1.03); margin: 0 0 68px; }
-    .ticker-track { width: max-content; display: flex; gap: 0; padding: 17px 0; animation: ticker 36s linear infinite; }
-    .ticker span { flex: none; padding-right: 52px; font-size: .79rem; font-weight: 700; white-space: nowrap; }
-    .ticker i { font-style: normal; color: var(--blue); }
-    .section-head { margin-bottom: 42px; }
-    .section-head h2 { max-width: 900px; font-size: clamp(2.9rem, 5.4vw, 6.2rem); letter-spacing: -.075em; line-height: .98; margin: 18px 0 0; font-weight: 600; }
-    .section-head p { max-width: 670px; margin: 24px 0 0; color: var(--muted); font-size: 1.15rem; line-height: 1.55; }
-    .services { padding-bottom: 65px; }
-    .service-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
-    .service-card { position: relative; min-height: 370px; padding: clamp(27px, 3vw, 42px); border: 1px solid rgba(0,0,0,.12); border-radius: 26px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 16px 48px rgba(29,43,82,.045); transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
-    .service-card:hover { transform: translateY(-7px); box-shadow: 0 25px 56px rgba(29,43,82,.13); }
-    .service-card:nth-child(1), .service-card:nth-child(4) { grid-column: span 7; }
-    .service-card:nth-child(2), .service-card:nth-child(3) { grid-column: span 5; }
-    .service-card.blue { background: #0047ff; color: white; }
-    .service-card.white { background: rgba(255,255,255,.83); }
-    .service-card.orange { background: #ffede6; }
-    .service-card.ink { background: #151515; color: white; }
-    .service-card::after { content: attr(data-mark); position: absolute; right: 24px; top: 37px; font-family: 'Outfit', sans-serif; font-size: clamp(7rem, 16vw, 15rem); font-weight: 300; letter-spacing: -.1em; line-height: .8; opacity: .1; pointer-events: none; }
-    .service-index { font-size: .69rem; opacity: .75; }
-    .service-icon { margin-top: auto; display: grid; place-items: center; width: 54px; height: 54px; border: 1px solid currentColor; border-radius: 15px; opacity: .8; transform: rotate(-8deg); }
-    .service-icon svg { width: 25px; height: 25px; }
-    .service-card h3 { position: relative; z-index: 1; font-size: clamp(2.25rem, 4vw, 4.65rem); line-height: .98; letter-spacing: -.065em; font-weight: 600; margin: 26px 0 14px; }
-    .service-card p { position: relative; z-index: 1; max-width: 460px; font-size: 1.01rem; line-height: 1.52; opacity: .76; margin: 0; }
-    .service-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 24px; position: relative; z-index: 1; }
-    .work-proof { margin-top:34px; padding-top:22px; border-top:1px solid var(--line); color:#414650; font-size:1rem; line-height:1.5; }
-    .work-proof p { margin:0; }
-    .work-proof strong { color:var(--ink); font-weight:600; }
-    .work-proof a { text-decoration-color:#8b97ad; text-underline-offset:4px; }
-    .work-proof a:hover { color:var(--blue); text-decoration-color:var(--blue); }
-    .work-proof-all { color:var(--ink); font-weight:600; white-space:nowrap; }
-    .service-tags span { border: 1px solid currentColor; border-radius: 999px; padding: 7px 11px; font-size: .58rem; opacity: .72; }
-    .approach { border-block: 1px solid var(--line); padding: 62px 0 60px; background: rgba(255,255,255,.62); }
-    .approach-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(35px, 8vw, 140px); }
-    .approach h2 { font-size: clamp(2.9rem, 5vw, 5.7rem); letter-spacing: -.07em; line-height: 1; font-weight: 600; margin: 20px 0; }
-    .approach-lede { color: var(--muted); font-size: 1.09rem; line-height: 1.6; max-width: 440px; }
-    .steps { border-top: 1px solid var(--line); }
-    .step { display: grid; grid-template-columns: 62px 1fr; gap: 18px; padding: 29px 0; border-bottom: 1px solid var(--line); }
-    .step-number { color: var(--blue); font-size: .73rem; padding-top: 7px; }
-    .step h3 { margin: 0 0 7px; font-size: 1.65rem; letter-spacing: -.04em; font-weight: 600; }
-    .step p { margin: 0; max-width: 500px; color: var(--muted); line-height: 1.55; }
-    .contact-section { padding: 48px 0 65px; }
-    .contact-card { position: relative; isolation: isolate; overflow: hidden; border-radius: 34px; background: var(--ink); color: white; padding: clamp(42px, 8vw, 110px); min-height: 540px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
-    .contact-card::before { content: ''; position: absolute; right: -6%; top: -35%; width: min(55vw, 690px); aspect-ratio: 1; background: radial-gradient(circle, rgba(0,71,255,.9), rgba(0,71,255,.34) 42%, transparent 70%); filter: blur(5px); z-index: -1; }
-    .contact-card::after { content: '✳'; position: absolute; right: 9%; top: 50%; transform: translateY(-50%) rotate(-15deg); color: var(--yellow); font-size: clamp(12rem, 28vw, 29rem); line-height: 1; font-weight: 300; z-index: -1; opacity: .88; }
-    .contact-card .eyebrow { color: var(--yellow); }
-    .contact-card h2 { font-size: clamp(3.15rem, 5.5vw, 6.1rem); letter-spacing: -.08em; line-height: .96; font-weight: 600; max-width: 700px; margin: 26px 0; }
-    .contact-card p { font-size: clamp(1.2rem, 1.65vw, 1.55rem); line-height: 1.5; max-width: 620px; color: rgba(255,255,255,.85); margin: 0 0 36px; }
-    .pill-light { background: white; color: var(--ink); }
-    .pill-light:hover { background: var(--yellow); transform: translateY(-3px); }
-    .contact-card .pill { min-height: 66px; padding: 19px 30px; font-size: 1.2rem; gap: 16px; }
-    .contact-card .pill svg { width: 22px; height: 22px; }
-    .contact-email { font-size: 1rem; margin-top: 26px; color: rgba(255,255,255,.82); }
-    footer { border-top: 1px solid var(--line); background: rgba(255,255,255,.75); }
-    .footer-inner { min-height: 145px; display: flex; align-items: center; justify-content: space-between; gap: 25px; }
-    .footer-links { display: flex; gap: 25px; flex-wrap: wrap; }
-    .footer-links a { font-size: .82rem; text-decoration: none; }
-    .footer-links a:hover { color: var(--blue); }
-    .copyright { font-size: .63rem; color: var(--muted); }
-    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
-    @keyframes rotate { to { transform: rotate(360deg); } }
-    @keyframes breathe { to { transform: scale(1.08) translate(3%, 2%); } }
-    @keyframes hover { 50% { transform: rotate(-5deg) translateY(-13px); } }
-    @keyframes ticker { to { transform: translateX(-50%); } }
-    @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; padding-top: 85px; gap: 10px; }
-      .hero-art { width: min(620px, 100%); margin: auto; }
-      .approach-grid { grid-template-columns: 1fr; }
-      .service-card:nth-child(n) { grid-column: span 6; }
-      .contact-card::after { right: -5%; opacity: .48; }
-    }
-    @media (max-width: 640px) {
-      html { overflow-x:clip; }
-      .nav, .shell { width: min(100% - 36px, 1380px); }
-      .nav { min-height: 68px; }
-      .logo { font-size: 1.27rem; }
-      .menu-button { display: inline-flex; }
-      .nav-links { display: none; position: absolute; left: 0; right: 0; top: 68px; padding: 20px 18px 25px; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--line); box-shadow: 0 18px 30px rgba(0,0,0,.05); flex-direction: column; align-items: stretch; gap: 0; }
-      .nav-links.open { display: flex; }
-      .nav-links a { display: block; padding: 12px 4px; }
-      .hero { padding: 48px 0 45px; min-height: 0; }
-      .hero h1 { font-size: clamp(4rem, 17vw, 6.6rem); margin: 19px 0 22px; }
-      .hero-copy { font-size: 1.06rem; }
-      .hero-actions { gap: 19px; }
-      .hero-art { max-width: 460px; }
-      .float-label { font-size: .55rem; padding: 9px 10px; }
-      .ticker { margin-bottom: 38px; transform:none; }
-      .ticker-track { padding: 13px 0; }
-      .services { padding-bottom: 48px; }
-      .service-grid { gap: 13px; }
-      .service-card:nth-child(n) { grid-column: span 12; min-height: 320px; border-radius: 22px; }
-      .service-card::after { font-size: 11rem; }
-      .work-proof { margin-top:24px; padding-top:18px; font-size:.91rem; }
-      .approach { padding: 36px 0 34px; }
-      .approach-grid { gap:22px; }
-      .approach h2 { font-size:clamp(2.45rem,11vw,3rem); margin:14px 0; }
-      .approach-lede { font-size:.98rem; line-height:1.48; }
-      .step { display:block; padding:21px 0; }
-      .step-number { padding:0; margin-bottom:8px; }
-      .step h3 { font-size:1.4rem; line-height:1.12; }
-      .step p { font-size:.96rem; line-height:1.48; }
-      .contact-section { padding: 24px 0 38px; }
-      .contact-card { min-height:0; padding:38px 26px; border-radius:23px; }
-      .contact-card h2 { font-size:clamp(2.55rem,11vw,3.15rem); margin:17px 0; line-height:1; }
-      .contact-card p { font-size:1.02rem; line-height:1.48; margin-bottom:24px; }
-      .contact-card::after { font-size: 12rem; top: 29%; right: -17%; opacity: .2; }
-      .contact-card .pill { min-height:54px; padding:15px 18px; font-size:1rem; gap:8px; }
-      .contact-email { font-size: .9rem; }
-      .footer-inner { padding: 30px 0; align-items: flex-start; flex-direction: column; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
-      .reveal { opacity: 1; transform: none; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/site-header.css">
+  <link rel="stylesheet" href="/site-footer.css">
   <script src="/site-header.js" defer></script>
+  <script src="/site-footer.js" defer></script>
+  <style>
+    :root { --ink:#141723; --muted:#535c6c; --blue:#0047ff; --line:#dce3f0; --paper:#f7f9ff; --ease:cubic-bezier(.16,1,.3,1); }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:105px; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:Outfit,sans-serif; -webkit-font-smoothing:antialiased; }
+    body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(#e8ecf4 1px,transparent 1px),linear-gradient(90deg,#e8ecf4 1px,transparent 1px); background-size:80px 80px; opacity:.48; }
+    a { color:inherit; }
+    button { font:inherit; }
+    :focus-visible { outline:3px solid #477aff; outline-offset:4px; }
+    .skip { position:absolute; left:20px; top:-80px; z-index:2000; padding:12px 16px; background:#fff; }
+    .skip:focus { top:10px; }
+    .shell { width:min(1180px,calc(100% - 80px)); margin-inline:auto; }
+    .mono { font-family:"Space Mono",monospace; font-size:.7rem; font-weight:700; line-height:1.5; letter-spacing:.055em; text-transform:uppercase; }
+    .eyebrow { color:var(--blue); }
+    .hero { padding:70px 0 62px; }
+    .hero h1 { max-width:990px; margin:21px 0 23px; font-size:clamp(3.65rem,7.2vw,6.6rem); font-weight:600; line-height:.99; letter-spacing:-.075em; }
+    .hero h1 span { color:var(--blue); }
+    .hero-copy { max-width:740px; margin:0; color:#414b5d; font-size:clamp(1.08rem,1.7vw,1.3rem); line-height:1.55; }
+    .hero-actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-top:28px; }
+    .button { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:12px 20px; border:1px solid var(--ink); border-radius:999px; background:var(--ink); color:#fff; text-decoration:none; font-size:.91rem; font-weight:600; transition:background .22s ease,border-color .22s ease,transform .22s var(--ease); }
+    .button:hover { background:var(--blue); border-color:var(--blue); transform:translateY(-2px); }
+    .button.light { border-color:var(--line); background:#fff; color:var(--ink); }
+    .button.light:hover { border-color:#a6b9ea; background:#eef3ff; }
+    .path-section { padding:0 0 78px; }
+    .section-intro { display:flex; align-items:end; justify-content:space-between; gap:30px; margin-bottom:21px; }
+    .section-intro h2 { margin:8px 0 0; font-size:clamp(2rem,3.4vw,3.25rem); font-weight:600; line-height:1.05; letter-spacing:-.055em; }
+    .section-intro p { max-width:360px; margin:0 0 3px; color:var(--muted); font-size:.97rem; line-height:1.55; }
+    .path-explorer { display:grid; grid-template-columns:minmax(235px,.38fr) minmax(0,1fr); gap:0; min-height:495px; overflow:hidden; border:1px solid #ccd8ef; border-radius:28px; background:#fff; box-shadow:0 24px 66px #28478110; }
+    .path-menu { display:flex; flex-direction:column; gap:8px; padding:22px; border-right:1px solid var(--line); background:linear-gradient(145deg,#eaf0ff,#f7f9ff 64%,#fff); }
+    .path-menu-label { margin:0 0 8px 7px; color:#49639d; }
+    .path-tab { width:100%; min-height:82px; padding:16px 17px; border:1px solid transparent; border-radius:16px; background:transparent; color:var(--ink); text-align:left; cursor:pointer; transition:background .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s var(--ease); }
+    .path-tab:hover { background:#fff9; transform:translateX(2px); }
+    .path-tab[aria-selected="true"] { border-color:#c6d5f8; background:#fff; box-shadow:0 8px 22px #24448b10; }
+    .path-tab strong { display:block; font-size:1.05rem; font-weight:600; line-height:1.22; letter-spacing:-.025em; }
+    .path-tab span { display:block; margin-top:5px; color:#59667a; font-size:.82rem; line-height:1.35; }
+    .path-menu-note { margin:auto 6px 0; padding-top:17px; border-top:1px solid #d2dced; color:#5b6577; font-size:.81rem; line-height:1.5; }
+    .path-menu-note a { color:#143eaa; text-underline-offset:3px; }
+    .path-panel { display:flex; flex-direction:column; min-width:0; padding:clamp(28px,4vw,52px); animation:panel-in .32s var(--ease) both; }
+    .path-panel[hidden] { display:none; }
+    .panel-kicker { margin:0 0 15px; color:var(--blue); }
+    .path-panel h3 { max-width:660px; margin:0; font-size:clamp(2.35rem,4vw,3.65rem); font-weight:600; line-height:1.04; letter-spacing:-.065em; }
+    .panel-lede { max-width:670px; margin:19px 0 0; color:#465065; font-size:1.05rem; line-height:1.6; }
+    .panel-body { display:grid; grid-template-columns:1.15fr .85fr; gap:clamp(24px,3vw,45px); margin:31px 0 32px; padding-top:24px; border-top:1px solid var(--line); }
+    .panel-body h4 { margin:0 0 12px; font-size:.72rem; color:#465c8d; }
+    .offer-list { display:grid; grid-template-columns:1fr 1fr; gap:10px 18px; margin:0; padding:0; list-style:none; }
+    .offer-list li { position:relative; padding-left:16px; color:#273247; font-size:.91rem; line-height:1.45; }
+    .offer-list li::before { content:""; position:absolute; left:0; top:.57em; width:5px; height:5px; border-radius:2px; background:var(--blue); }
+    .first-step { padding-left:22px; border-left:1px solid #b8c8ec; }
+    .first-step p { margin:0; color:#465065; font-size:.92rem; line-height:1.55; }
+    .panel-footer { display:flex; align-items:center; flex-wrap:wrap; gap:15px; margin-top:auto; }
+    .panel-footer .button { background:var(--blue); border-color:var(--blue); }
+    .panel-footer .button:hover { background:var(--ink); border-color:var(--ink); }
+    .panel-footer span { color:#6a7180; font-size:.82rem; }
+    .proof { padding:26px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .proof-inner { display:flex; align-items:center; flex-wrap:wrap; gap:12px 25px; }
+    .proof-title { margin:0 17px 0 0; color:#59677d; }
+    .proof a { font-size:.94rem; font-weight:600; text-decoration:none; border-bottom:1px solid #aab9d7; padding-bottom:3px; }
+    .proof a:hover { color:var(--blue); border-color:var(--blue); }
+    .proof .proof-all { color:#1a49c4; border-color:transparent; }
+    .process { padding:64px 0 68px; }
+    .process-head { display:flex; align-items:end; justify-content:space-between; gap:30px; margin-bottom:24px; }
+    .process h2 { margin:8px 0 0; font-size:clamp(2rem,3.1vw,3rem); font-weight:600; line-height:1.08; letter-spacing:-.055em; }
+    .process-head p { max-width:380px; margin:0; color:var(--muted); font-size:.94rem; line-height:1.5; }
+    .process-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; overflow:hidden; border:1px solid var(--line); border-radius:22px; background:var(--line); }
+    .process-grid article { min-height:165px; padding:25px; background:#fff; }
+    .process-grid h3 { margin:0 0 11px; font-size:1.2rem; font-weight:600; letter-spacing:-.035em; }
+    .process-grid p { max-width:310px; margin:0; color:#566072; font-size:.9rem; line-height:1.5; }
+    .contact { padding:0 0 70px; }
+    .contact-card { display:flex; align-items:center; justify-content:space-between; gap:30px; min-height:220px; padding:clamp(30px,4vw,50px); overflow:hidden; border-radius:25px; background:radial-gradient(circle at 86% 16%,#153e9e 0,transparent 34%),#111725; color:#fff; }
+    .contact-card .eyebrow { color:#95b2ff; }
+    .contact-card h2 { max-width:640px; margin:10px 0 9px; font-size:clamp(2rem,3.6vw,3.3rem); font-weight:600; line-height:1.05; letter-spacing:-.055em; }
+    .contact-card p { max-width:540px; margin:0; color:#c7d0e0; font-size:.94rem; line-height:1.5; }
+    .contact-card .button { flex:none; border-color:#fff; background:#fff; color:#111725; }
+    .contact-card .button:hover { border-color:#cad8ff; background:#cad8ff; }
+    @keyframes panel-in { from { opacity:.4; transform:translateY(7px); } to { opacity:1; transform:none; } }
+    @media (max-width:900px) {
+      .shell { width:calc(100% - 48px); }
+      .hero { padding:52px 0 46px; }
+      .path-explorer { grid-template-columns:minmax(205px,.4fr) minmax(0,1fr); }
+      .path-menu { padding:16px; }
+      .path-tab { padding:14px; }
+      .path-panel { padding:30px; }
+      .panel-body { grid-template-columns:1fr; gap:18px; }
+      .first-step { padding-left:0; border-left:0; }
+    }
+    @media (max-width:720px) {
+      html { scroll-padding-top:82px; }
+      .shell { width:calc(100% - 36px); }
+      .hero { padding:40px 0 38px; }
+      .hero h1 { font-size:clamp(2.8rem,10vw,4.7rem); margin:15px 0 17px; }
+      .hero-copy { font-size:1rem; line-height:1.5; }
+      .hero-actions { margin-top:23px; }
+      .section-intro,.process-head { display:block; }
+      .section-intro p,.process-head p { margin-top:10px; }
+      .path-section { padding-bottom:50px; }
+      .path-explorer { display:block; border-radius:22px; }
+      .path-menu { display:grid; grid-template-columns:1fr 1fr; gap:9px; padding:14px; border-right:0; border-bottom:1px solid var(--line); }
+      .path-menu-label,.path-menu-note { grid-column:1 / -1; }
+      .path-menu-label { margin:0 0 3px 2px; }
+      .path-tab { min-height:77px; padding:12px; border-radius:13px; }
+      .path-tab strong { font-size:.93rem; }
+      .path-tab span { font-size:.74rem; line-height:1.25; }
+      .path-menu-note { margin:4px 2px 0; padding-top:11px; }
+      .path-panel { min-height:0; padding:25px 21px 27px; }
+      .path-panel h3 { font-size:clamp(2rem,8vw,2.8rem); }
+      .panel-lede { margin-top:14px; font-size:.97rem; line-height:1.5; }
+      .panel-body { margin:22px 0 25px; padding-top:19px; }
+      .offer-list { gap:9px 16px; }
+      .offer-list li { font-size:.85rem; }
+      .proof { padding:19px 0; }
+      .proof-inner { gap:9px 18px; }
+      .proof-title { width:100%; margin:0; }
+      .process { padding:45px 0 48px; }
+      .process-grid { display:block; border-radius:18px; }
+      .process-grid article { min-height:0; padding:21px; }
+      .process-grid article + article { border-top:1px solid var(--line); }
+      .contact { padding-bottom:50px; }
+      .contact-card { display:block; min-height:0; padding:30px 25px; }
+      .contact-card .button { margin-top:24px; }
+    }
+    @media (max-width:390px) {
+      .path-menu { gap:7px; padding:11px; }
+      .path-tab { min-height:77px; padding:10px; }
+      .path-tab strong { font-size:.87rem; }
+      .offer-list { grid-template-columns:1fr; }
+    }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation:none!important; transition:none!important; } }
+  </style>
 </head>
 <body>
-  <div class="ambient" aria-hidden="true"></div>
-  <div class="grid" aria-hidden="true"></div>
-
+  <a class="skip" href="#main">Skip to content</a>
   <header class="nex-site-header">
-  <nav class="nex-header" aria-label="Main navigation">
-    <a class="nex-logo" href="/" aria-label="NEXTEON home">NEXTEON<sup>TM</sup></a>
-    <div class="nex-links">
+    <nav class="nex-header" aria-label="Main navigation">
+      <a class="nex-logo" href="/" aria-label="NEXTEON home">NEXTEON<sup>TM</sup></a>
+      <div class="nex-links">
         <a class="nex-desktop-link" href="/#about">About</a>
         <a href="/products/">Products</a>
         <a class="nex-desktop-link" aria-current="page" href="/start-project/">Work with us</a>
         <a class="nex-download" href="/slate-ai/">Get Slate</a>
-    </div>
-  </nav>
-</header>
-
-  <main>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
     <section class="hero shell" aria-labelledby="hero-title">
-      <div>
-        <div class="eyebrow mono">NEXTEON LABS / COLLABORATE WITH US</div>
-        <h1 id="hero-title">Let's make<br>it <span>real.</span></h1>
-        <p class="hero-copy">The idea in your notes app. The experience your customers deserve. NEXTEON helps founders and teams design and build iOS apps, websites, and useful AI products from concept to launch.</p>
-        <div class="hero-actions">
-          <a class="pill pill-dark" href="#explore">Explore what we build <i data-lucide="arrow-down-right" aria-hidden="true"></i></a>
-          <a class="pill pill-blue" href="#start">Have a project already? <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      <div class="eyebrow mono">WORK WITH NEXTEON LABS</div>
+      <h1 id="hero-title">Build something<br><span>worth using.</span></h1>
+      <p class="hero-copy">A website that brings in customers. An app people return to. The first version of an idea worth testing. We help you find the right shape for it, then design and build it with care.</p>
+      <div class="hero-actions">
+        <a class="button" href="#paths">Find your path</a>
+        <a class="button light" href="#contact">Talk to us</a>
+      </div>
+    </section>
+
+    <section class="path-section shell" id="paths" aria-labelledby="paths-title">
+      <div class="section-intro">
+        <div><div class="eyebrow mono">START HERE</div><h2 id="paths-title">Where are you starting?</h2></div>
+        <p>Choose the closest fit. You can change direction as the project becomes clearer.</p>
+      </div>
+      <div class="path-explorer">
+        <div class="path-menu" role="tablist" aria-label="Project paths" aria-orientation="vertical">
+          <p class="path-menu-label mono">CHOOSE A PATH</p>
+          <button class="path-tab" type="button" role="tab" id="tab-business" aria-controls="panel-business" aria-selected="true" tabindex="0"><strong>Small business</strong><span>Get online and get found</span></button>
+          <button class="path-tab" type="button" role="tab" id="tab-startup" aria-controls="panel-startup" aria-selected="false" tabindex="-1"><strong>Startup idea</strong><span>Make a first version real</span></button>
+          <button class="path-tab" type="button" role="tab" id="tab-app" aria-controls="panel-app" aria-selected="false" tabindex="-1"><strong>App development</strong><span>Design, build, and launch</span></button>
+          <button class="path-tab" type="button" role="tab" id="tab-improve" aria-controls="panel-improve" aria-selected="false" tabindex="-1"><strong>Existing product</strong><span>Make the next version better</span></button>
+          <p class="path-menu-note">Something different? <a href="mailto:nxteon@gmail.com?subject=Something%20new%20for%20NEXTEON">Tell us about it.</a></p>
         </div>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="orbit"></div><div class="orbit orbit-two"></div>
-        <div class="project-object"><div class="object-top"><span></span><span></span><span></span></div><div class="object-canvas"><span class="object-star">✳</span></div></div>
-        <div class="float-label label-one mono"><b>●</b> IDEA → IMPACT</div>
-        <div class="float-label label-two mono">BUILD SOMETHING NEW ↗</div>
+        <section class="path-panel" role="tabpanel" id="panel-business" aria-labelledby="tab-business" tabindex="0">
+          <p class="panel-kicker mono">SMALL BUSINESS / GET ONLINE</p>
+          <h3>Give your business a better front door.</h3>
+          <p class="panel-lede">Make it easy for people to understand what you do, trust your business, and take the next step. We can build the site around the way your customers actually find and contact you.</p>
+          <div class="panel-body"><div><h4 class="mono">WHAT WE CAN HELP WITH</h4><ul class="offer-list"><li>Website design and development</li><li>Clear service and product pages</li><li>Contact or booking flows</li><li>Mobile and search basics</li></ul></div><div class="first-step"><h4 class="mono">A SENSIBLE FIRST STEP</h4><p>We map the key pages and the action you want visitors to take before designing the site.</p></div></div>
+          <div class="panel-footer"><a class="button" href="mailto:nxteon@gmail.com?subject=Small%20business%20website%20project&body=Hi%20NEXTEON%2C%0A%0AI%27m%20looking%20to%20get%20my%20business%20online.%0A%0AMy%20business%3A%0AWhat%20I%20need%3A%0AIdeal%20timeline%3A%0A">Talk about my website</a><span>Start with the goal. We will shape the scope together.</span></div>
+        </section>
+        <section class="path-panel" role="tabpanel" id="panel-startup" aria-labelledby="tab-startup" tabindex="0" hidden>
+          <p class="panel-kicker mono">STARTUP IDEA / FIRST VERSION</p>
+          <h3>Turn the idea into something people can try.</h3>
+          <p class="panel-lede">You do not need every answer yet. We can help define the audience, focus the feature set, and make a first version that teaches you what to build next.</p>
+          <div class="panel-body"><div><h4 class="mono">WHAT WE CAN HELP WITH</h4><ul class="offer-list"><li>Product strategy and scope</li><li>Flows and interactive prototypes</li><li>Visual identity and interface design</li><li>First app or web product</li></ul></div><div class="first-step"><h4 class="mono">A SENSIBLE FIRST STEP</h4><p>We turn the idea into a short product brief: who it is for, what problem it solves, and what belongs in version one.</p></div></div>
+          <div class="panel-footer"><a class="button" href="mailto:nxteon@gmail.com?subject=Startup%20idea%20project&body=Hi%20NEXTEON%2C%0A%0AI%20have%20a%20startup%20idea%20I%27d%20like%20to%20explore.%0A%0AThe%20idea%3A%0AWho%20it%20is%20for%3A%0AWhere%20I%20am%20so%20far%3A%0A">Talk about my idea</a><span>Early ideas are welcome.</span></div>
+        </section>
+        <section class="path-panel" role="tabpanel" id="panel-app" aria-labelledby="tab-app" tabindex="0" hidden>
+          <p class="panel-kicker mono">APP DEVELOPMENT / BUILD AND LAUNCH</p>
+          <h3>Build an app that earns its place.</h3>
+          <p class="panel-lede">From a clear first interaction to the details people notice every day, we bring product design and engineering together for iOS apps and useful web products.</p>
+          <div class="panel-body"><div><h4 class="mono">WHAT WE CAN HELP WITH</h4><ul class="offer-list"><li>iOS and web app design</li><li>Product engineering</li><li>Practical AI features</li><li>Launch and iteration</li></ul></div><div class="first-step"><h4 class="mono">A SENSIBLE FIRST STEP</h4><p>We review what you have, identify the core user journey, and outline a build that fits your goals.</p></div></div>
+          <div class="panel-footer"><a class="button" href="mailto:nxteon@gmail.com?subject=App%20development%20project&body=Hi%20NEXTEON%2C%0A%0AI%27d%20like%20to%20build%20an%20app.%0A%0AWhat%20it%20does%3A%0AWho%20it%20is%20for%3A%0AWhat%20I%20have%20so%20far%3A%0A">Talk about my app</a><span>iOS and web projects are welcome.</span></div>
+        </section>
+        <section class="path-panel" role="tabpanel" id="panel-improve" aria-labelledby="tab-improve" tabindex="0" hidden>
+          <p class="panel-kicker mono">EXISTING PRODUCT / NEXT VERSION</p>
+          <h3>Make what exists work harder.</h3>
+          <p class="panel-lede">If your app or website is already live, we can find where people get stuck, tighten the experience, and make the next release more useful.</p>
+          <div class="panel-body"><div><h4 class="mono">WHAT WE CAN HELP WITH</h4><ul class="offer-list"><li>UX and interface improvements</li><li>Technical and workflow reviews</li><li>Performance and clarity</li><li>Focused AI or automation</li></ul></div><div class="first-step"><h4 class="mono">A SENSIBLE FIRST STEP</h4><p>We review the product and your goals, then prioritize changes with the clearest value for your users.</p></div></div>
+          <div class="panel-footer"><a class="button" href="mailto:nxteon@gmail.com?subject=Improve%20an%20existing%20product&body=Hi%20NEXTEON%2C%0A%0AI%27d%20like%20to%20improve%20an%20existing%20product.%0A%0AProduct%20link%3A%0AWhat%20isn%27t%20working%3A%0AWhat%20I%27d%20like%20to%20change%3A%0A">Talk about an update</a><span>Share a link if the product is live.</span></div>
+        </section>
       </div>
     </section>
 
-    <div class="ticker" aria-hidden="true"><div class="ticker-track mono">
-      <span>IDEAS INTO INTERFACES <i>✳</i> DESIGN INTO MOTION <i>✳</i> CONCEPTS INTO PRODUCTS <i>✳</i> LET'S BUILD WHAT'S NEXT <i>✳</i></span>
-      <span>IDEAS INTO INTERFACES <i>✳</i> DESIGN INTO MOTION <i>✳</i> CONCEPTS INTO PRODUCTS <i>✳</i> LET'S BUILD WHAT'S NEXT <i>✳</i></span>
-      <span>IDEAS INTO INTERFACES <i>✳</i> DESIGN INTO MOTION <i>✳</i> CONCEPTS INTO PRODUCTS <i>✳</i> LET'S BUILD WHAT'S NEXT <i>✳</i></span>
-      <span>IDEAS INTO INTERFACES <i>✳</i> DESIGN INTO MOTION <i>✳</i> CONCEPTS INTO PRODUCTS <i>✳</i> LET'S BUILD WHAT'S NEXT <i>✳</i></span>
-      <span>IDEAS INTO INTERFACES <i>✳</i> DESIGN INTO MOTION <i>✳</i> CONCEPTS INTO PRODUCTS <i>✳</i> LET'S BUILD WHAT'S NEXT <i>✳</i></span>
-      <span>IDEAS INTO INTERFACES <i>✳</i> DESIGN INTO MOTION <i>✳</i> CONCEPTS INTO PRODUCTS <i>✳</i> LET'S BUILD WHAT'S NEXT <i>✳</i></span>
-    </div></div>
+    <aside class="proof" aria-label="Products made by NEXTEON"><div class="shell proof-inner"><p class="proof-title mono">SEE WHAT WE HAVE BUILT</p><a href="/slate-ai/">Slate AI</a><a href="/keepsake/">Keepsake</a><a href="https://oneblvd.co/" target="_blank" rel="noopener noreferrer">oneblvd</a><a class="proof-all" href="/products/">View our products</a></div></aside>
 
-    <section class="services shell" id="explore" aria-labelledby="services-title">
-      <div class="section-head reveal">
-        <div><div class="eyebrow mono">01 / WHAT WE MAKE</div><h2 id="services-title">Your next big thing<br>starts here.</h2></div>
-        <p>From the first sketch to the final polish, we bring strategy, design, and engineering into one focused build.</p>
-      </div>
-      <div class="service-grid">
-        <article class="service-card blue reveal" data-mark="↗">
-          <div class="service-index mono">01 / IN YOUR POCKET</div><div class="service-icon"><i data-lucide="smartphone" aria-hidden="true"></i></div>
-          <h3>iOS apps.</h3><p>Native-feeling mobile experiences made to earn a place on someone's home screen. From first tap to daily habit.</p>
-          <div class="service-tags mono"><span>APP DESIGN</span><span>DEVELOPMENT</span><span>LAUNCH</span></div>
-        </article>
-        <article class="service-card white reveal" data-mark="✳">
-          <div class="service-index mono">02 / ON THE WEB</div><div class="service-icon"><i data-lucide="globe-2" aria-hidden="true"></i></div>
-          <h3>Websites.</h3><p>Expressive sites and useful web products that load fast, feel alive, and leave an impression.</p>
-          <div class="service-tags mono"><span>MARKETING SITES</span><span>WEB APPS</span></div>
-        </article>
-        <article class="service-card orange reveal" data-mark="◌">
-          <div class="service-index mono">03 / THE FEELING</div><div class="service-icon"><i data-lucide="shapes" aria-hidden="true"></i></div>
-          <h3>UI / UX.</h3><p>Clear flows, distinctive interfaces, and the tiny interactions that make a product feel effortless.</p>
-          <div class="service-tags mono"><span>PRODUCT STRATEGY</span><span>PROTOTYPES</span><span>DESIGN SYSTEMS</span></div>
-        </article>
-        <article class="service-card ink reveal" data-mark="✦">
-          <div class="service-index mono">04 / THE NEXT LEAP</div><div class="service-icon"><i data-lucide="sparkles" aria-hidden="true"></i></div>
-          <h3>AI solutions.</h3><p>Practical intelligence where it belongs: local and on-device AI, smarter workflows, useful automation, and new product possibilities.</p>
-          <div class="service-tags mono"><span>LOCAL AI</span><span>AI FEATURES</span><span>AUTOMATION</span><span>INTEGRATION</span></div>
-        </article>
-      </div>
-      <div class="work-proof reveal"><p><strong>See what we've built:</strong> <a href="/keepsake/">Keepsake</a>, <a href="https://oneblvd.co/">oneblvd</a>, and <a href="/slate-ai/">Slate AI</a>. <a class="work-proof-all" href="/products/">See all products ↗</a></p></div>
-    </section>
+    <section class="process shell" aria-labelledby="process-title"><div class="process-head"><div><div class="eyebrow mono">HOW WE WORK</div><h2 id="process-title">A clear way forward.</h2></div><p>Each project is different. The early steps should still feel simple.</p></div><div class="process-grid"><article><h3>Understand the goal</h3><p>We talk through the audience, the problem, and what success would look like.</p></article><article><h3>Shape the scope</h3><p>We define the useful first version, the experience, and the work it takes to make it real.</p></article><article><h3>Build and refine</h3><p>Design and engineering move together, with room to test and improve along the way.</p></article></div></section>
 
-    <section class="approach" aria-labelledby="approach-title"><div class="shell approach-grid">
-      <div class="reveal"><div class="eyebrow mono">02 / HOW WE WORK</div><h2 id="approach-title">Good ideas<br>deserve great<br>execution.</h2><p class="approach-lede">We stay close to the problem, move with purpose, and obsess over the details people actually notice. The result: something worth using, and worth sharing.</p></div>
-      <div class="steps reveal">
-        <div class="step"><div class="step-number mono">01</div><div><h3>Find the sharp idea.</h3><p>Tell us what you have in mind. We shape the opportunity, the audience, and the right first version together.</p></div></div>
-        <div class="step"><div class="step-number mono">02</div><div><h3>Make it tangible.</h3><p>We map the experience, explore the visual direction, and turn the concept into something you can see and feel.</p></div></div>
-        <div class="step"><div class="step-number mono">03</div><div><h3>Build it to matter.</h3><p>Design and engineering move together, refining every detail until the product is ready for the real world.</p></div></div>
-      </div>
-    </div></section>
-
-    <section class="contact-section shell" aria-labelledby="contact-title"><div class="contact-card" id="start">
-      <div class="eyebrow mono">03 / YOUR MOVE</div>
-      <h2 id="contact-title">What are we<br>building?</h2>
-      <p>Send us the rough idea, the big vision, or just the problem you want to solve. We'll take it from there.</p>
-      <a class="pill pill-light" href="mailto:nxteon@gmail.com?subject=Let%27s%20start%20a%20project&body=Hi%20NEXTEON%20team%2C%0A%0AI%27d%20love%20to%20talk%20about%20a%20project.%0A%0AWhat%20I%27m%20building%3A%0AWhat%20I%20need%20help%20with%3A%0AIdeal%20timeline%3A%0A%0AThanks%2C">Email us to get started <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
-      <div class="contact-email mono">OR WRITE TO NXTEON@GMAIL.COM</div>
-    </div></section>
+    <section class="contact shell" id="contact" aria-labelledby="contact-title"><div class="contact-card"><div><div class="eyebrow mono">LET'S TALK</div><h2 id="contact-title">Tell us what you have in mind.</h2><p>A rough idea is enough. Send a few lines about what you are making and where you need help.</p></div><a class="button" href="mailto:nxteon@gmail.com?subject=Project%20with%20NEXTEON%20Labs&body=Hi%20NEXTEON%2C%0A%0AHere%27s%20what%20I%27m%20working%20on%3A%0A%0AHere%27s%20where%20I%20need%20help%3A%0A">Email NEXTEON</a></div></section>
   </main>
-
-  <footer><div class="footer-inner shell"><a class="logo" href="/" aria-label="NEXTEON home">NEXTEON<sup>TM</sup></a><div class="footer-links"><a href="/">Home</a><a href="/products/">Products</a><a href="/contact/">Contact</a></div><div class="copyright mono">© NEXTEON LLC</div></div></footer>
+  <footer class="nex-site-footer" id="site-footer">
+    <div class="nex-footer-grid">
+      <div class="nex-footer-brand"><div class="nex-footer-logo-zone"><a class="nex-footer-logo" href="/" aria-label="NEXTEON home"><span class="nex-footer-wordmark" data-wordmark="NEXTEON">NEXTEON</span><sup>TM</sup></a></div><a class="nex-footer-email" href="mailto:nxteon@gmail.com">nxteon@gmail.com</a></div>
+      <div class="nex-footer-col"><h2>LOCATIONS</h2><p>New York, NY</p><p>Los Angeles, CA</p></div>
+      <div class="nex-footer-col"><h2>LEGAL</h2><a href="#">Accessibility Statement</a><a href="#">Privacy Policy</a></div>
+    </div>
+    <div class="nex-footer-bottom">© 2025 by NEXTEON LLC.</div>
+  </footer>
   <script>
-    if (window.lucide) window.lucide.createIcons();
-    else window.addEventListener('load', () => { if (window.lucide) window.lucide.createIcons(); });
-    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
-        });
-      }, { threshold: .08 });
-      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    } else document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    const tabs = Array.from(document.querySelectorAll('.path-tab'));
+    const panels = Array.from(document.querySelectorAll('.path-panel'));
+    function selectPath(tab, focus = false) {
+      tabs.forEach(item => { const active = item === tab; item.setAttribute('aria-selected', String(active)); item.tabIndex = active ? 0 : -1; });
+      panels.forEach(panel => { panel.hidden = panel.id !== tab.getAttribute('aria-controls'); });
+      if (focus) tab.focus();
+    }
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectPath(tab));
+      tab.addEventListener('keydown', event => {
+        const keys = ['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft', 'Home', 'End'];
+        if (!keys.includes(event.key)) return;
+        event.preventDefault();
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + (event.key === 'ArrowDown' || event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        selectPath(tabs[next], true);
+      });
+    });
   </script>
 </body>
 </html>
