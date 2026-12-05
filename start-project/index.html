@@ -101,8 +101,10 @@
     .process-grid p { max-width:310px; margin:0; color:#566072; font-size:.9rem; line-height:1.5; }
     .contact { padding:0 0 70px; }
     .contact-card { padding:clamp(30px,4vw,50px); border-radius:25px; background:radial-gradient(circle at 95% 5%,#1b3881 0,transparent 38%),#111725; color:#fff; }
+    .contact-card.is-expanded { display:grid; grid-template-columns:minmax(0,.77fr) minmax(0,1.23fr); align-items:center; gap:clamp(22px,3vw,38px); }
     .contact-card .eyebrow { color:#95b2ff; }
     .contact-card h2 { max-width:780px; margin:10px 0 9px; font-size:clamp(2.1rem,3.4vw,3.3rem); font-weight:600; line-height:1.05; letter-spacing:-.055em; }
+    .contact-card.is-expanded h2 { font-size:clamp(2.2rem,3vw,3.2rem); }
     .contact-card p { max-width:650px; margin:0; color:#c7d0e0; font-size:1rem; line-height:1.5; }
     .contact-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:25px; }
     .contact-card .button { border-color:#fff; background:#fff; color:#111725; }
@@ -110,7 +112,7 @@
     .contact-card .contact-form-toggle { border-color:#8291b0; background:transparent; color:#fff; cursor:pointer; }
     .contact-card .contact-form-toggle:hover { border-color:#c7d8ff; background:#ffffff12; }
     .contact-card .contact-form-toggle[aria-expanded="true"] { border-color:#c7d8ff; background:#ffffff12; }
-    .contact-form-panel { width:min(664px,100%); margin:20px auto 0; overflow:hidden; border-radius:24px; scroll-margin-top:110px; }
+    .contact-form-panel { width:100%; min-width:0; overflow:hidden; border-radius:20px; animation:panel-in .32s var(--ease) both; }
     .contact-form-panel[hidden] { display:none; }
     .contact-form-panel .doorway-embed { width:100%; }
     @keyframes panel-in { from { opacity:.4; transform:translateY(7px); } to { opacity:1; transform:none; } }
@@ -123,6 +125,8 @@
       .path-panel { padding:30px; }
       .panel-body { grid-template-columns:1fr; gap:18px; }
       .first-step { padding-left:0; border-left:0; }
+      .contact-card.is-expanded { display:block; }
+      .contact-form-panel { margin-top:24px; }
     }
     @media (max-width:720px) {
       html { scroll-padding-top:82px; }
@@ -157,9 +161,11 @@
       .contact { padding-bottom:50px; }
       .contact-card { padding:30px 25px; }
       .contact-card h2 { font-size:clamp(2rem,8vw,2.7rem); }
+      .contact-card.is-expanded { overflow:hidden; padding-bottom:0; }
+      .contact-card.is-expanded h2 { font-size:clamp(2rem,8vw,2.7rem); }
       .contact-actions { gap:10px; }
       .contact-actions .button { width:100%; }
-      .contact-form-panel { scroll-margin-top:82px; }
+      .contact-form-panel { width:calc(100% + 50px); margin:24px -25px 0; border-radius:0; }
     }
     @media (max-width:390px) {
       .path-menu { gap:7px; padding:11px; }
@@ -244,16 +250,18 @@
     <section class="process shell" aria-labelledby="process-title"><div class="process-head"><div><div class="eyebrow mono">How we work</div><h2 id="process-title">A clear way forward.</h2></div><p>Each project is different. The early steps should still feel simple.</p></div><div class="process-grid"><article><h3>Understand the goal</h3><p>We talk through the audience, the problem, and what success would look like.</p></article><article><h3>Shape the scope</h3><p>We define the useful first version, the experience, and the work it takes to make it real.</p></article><article><h3>Build and refine</h3><p>Design and engineering move together, with room to test and improve along the way.</p></article></div></section>
 
     <section class="contact shell" id="contact" aria-labelledby="contact-title">
-      <div class="contact-card">
-        <div class="eyebrow mono">Let's talk</div>
-        <h2 id="contact-title">Tell us what you have in mind.</h2>
-        <p>A rough idea is enough. Email us, or use the project form for a faster response.</p>
-        <div class="contact-actions">
-          <a class="button" href="mailto:nxteon@gmail.com?subject=Project%20with%20NEXTEON%20Labs&body=Hi%20NEXTEON%2C%0A%0AHere%27s%20what%20I%27m%20working%20on%3A%0A%0AHere%27s%20where%20I%20need%20help%3A%0A">Email NEXTEON</a>
-          <button class="button contact-form-toggle" id="contact-form-toggle" type="button" aria-controls="contact-form-panel" aria-expanded="false">Use project form</button>
+      <div class="contact-card" id="contact-card">
+        <div class="contact-copy">
+          <div class="eyebrow mono">Let's talk</div>
+          <h2 id="contact-title">Tell us what you have in mind.</h2>
+          <p>A rough idea is enough. Email us, or use the project form for a faster response.</p>
+          <div class="contact-actions">
+            <a class="button" href="mailto:nxteon@gmail.com?subject=Project%20with%20NEXTEON%20Labs&body=Hi%20NEXTEON%2C%0A%0AHere%27s%20what%20I%27m%20working%20on%3A%0A%0AHere%27s%20where%20I%20need%20help%3A%0A">Email NEXTEON</a>
+            <button class="button contact-form-toggle" id="contact-form-toggle" type="button" aria-controls="contact-form-panel" aria-expanded="false">Use project form</button>
+          </div>
         </div>
+        <div class="contact-form-panel" id="contact-form-panel" role="region" aria-label="Project inquiry form" hidden></div>
       </div>
-      <div class="contact-form-panel" id="contact-form-panel" role="region" aria-label="Project inquiry form" hidden></div>
     </section>
   </main>
   <footer class="nex-site-footer" id="site-footer">
@@ -283,10 +291,12 @@
       });
     });
     const contactFormToggle = document.getElementById('contact-form-toggle');
+    const contactCard = document.getElementById('contact-card');
     const contactFormPanel = document.getElementById('contact-form-panel');
     contactFormToggle.addEventListener('click', () => {
       const opening = contactFormPanel.hidden;
       contactFormPanel.hidden = !opening;
+      contactCard.classList.toggle('is-expanded', opening);
       contactFormToggle.setAttribute('aria-expanded', String(opening));
       contactFormToggle.textContent = opening ? 'Hide project form' : 'Use project form';
       if (opening && !contactFormPanel.querySelector('script')) {
@@ -296,7 +306,6 @@
         embed.async = true;
         contactFormPanel.appendChild(embed);
       }
-      if (opening) contactFormPanel.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     });
   </script>
 </body>
