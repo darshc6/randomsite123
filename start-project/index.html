@@ -100,15 +100,19 @@
     .process-grid h3 { margin:0 0 11px; font-size:1.2rem; font-weight:600; letter-spacing:-.035em; }
     .process-grid p { max-width:310px; margin:0; color:#566072; font-size:.9rem; line-height:1.5; }
     .contact { padding:0 0 70px; }
-    .contact-card { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1fr); align-items:start; gap:clamp(24px,4vw,56px); padding:clamp(30px,4vw,50px); overflow:hidden; border-radius:25px; background:radial-gradient(circle at 86% 16%,#153e9e 0,transparent 34%),#111725; color:#fff; }
+    .contact-card { padding:clamp(30px,4vw,50px); border-radius:25px; background:radial-gradient(circle at 95% 5%,#1b3881 0,transparent 38%),#111725; color:#fff; }
     .contact-card .eyebrow { color:#95b2ff; }
-    .contact-card h2 { max-width:640px; margin:10px 0 9px; font-size:clamp(2rem,3.6vw,3.3rem); font-weight:600; line-height:1.05; letter-spacing:-.055em; }
-    .contact-card p { max-width:540px; margin:0; color:#c7d0e0; font-size:.94rem; line-height:1.5; }
-    .contact-card .button { display:inline-flex; margin-top:25px; border-color:#fff; background:#fff; color:#111725; }
+    .contact-card h2 { max-width:780px; margin:10px 0 9px; font-size:clamp(2.1rem,3.4vw,3.3rem); font-weight:600; line-height:1.05; letter-spacing:-.055em; }
+    .contact-card p { max-width:650px; margin:0; color:#c7d0e0; font-size:1rem; line-height:1.5; }
+    .contact-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:25px; }
+    .contact-card .button { border-color:#fff; background:#fff; color:#111725; }
     .contact-card .button:hover { border-color:#cad8ff; background:#cad8ff; }
-    .contact-card .contact-form-label { margin:0 0 8px; color:#c7d0e0; font-size:.9rem; line-height:1.4; }
-    .contact-embed { min-width:0; }
-    .contact-embed .doorway-embed { width:100%; }
+    .contact-card .contact-form-toggle { border-color:#8291b0; background:transparent; color:#fff; cursor:pointer; }
+    .contact-card .contact-form-toggle:hover { border-color:#c7d8ff; background:#ffffff12; }
+    .contact-card .contact-form-toggle[aria-expanded="true"] { border-color:#c7d8ff; background:#ffffff12; }
+    .contact-form-panel { width:min(720px,100%); margin:20px auto 0; scroll-margin-top:110px; }
+    .contact-form-panel[hidden] { display:none; }
+    .contact-form-panel .doorway-embed { width:100%; }
     @keyframes panel-in { from { opacity:.4; transform:translateY(7px); } to { opacity:1; transform:none; } }
     @media (max-width:900px) {
       .shell { width:calc(100% - 48px); }
@@ -151,8 +155,11 @@
       .process-grid article { min-height:0; padding:21px; }
       .process-grid article + article { border-top:1px solid var(--line); }
       .contact { padding-bottom:50px; }
-      .contact-card { display:block; padding:30px 25px; }
-      .contact-embed { margin-top:28px; }
+      .contact-card { padding:30px 25px; }
+      .contact-card h2 { font-size:clamp(2rem,8vw,2.7rem); }
+      .contact-actions { gap:10px; }
+      .contact-actions .button { width:100%; }
+      .contact-form-panel { scroll-margin-top:82px; }
     }
     @media (max-width:390px) {
       .path-menu { gap:7px; padding:11px; }
@@ -238,17 +245,15 @@
 
     <section class="contact shell" id="contact" aria-labelledby="contact-title">
       <div class="contact-card">
-        <div>
-          <div class="eyebrow mono">Let's talk</div>
-          <h2 id="contact-title">Tell us what you have in mind.</h2>
-          <p>A rough idea is enough. Email us, or use the form for a faster response.</p>
+        <div class="eyebrow mono">Let's talk</div>
+        <h2 id="contact-title">Tell us what you have in mind.</h2>
+        <p>A rough idea is enough. Email us, or use the project form for a faster response.</p>
+        <div class="contact-actions">
           <a class="button" href="mailto:nxteon@gmail.com?subject=Project%20with%20NEXTEON%20Labs&body=Hi%20NEXTEON%2C%0A%0AHere%27s%20what%20I%27m%20working%20on%3A%0A%0AHere%27s%20where%20I%20need%20help%3A%0A">Email NEXTEON</a>
-        </div>
-        <div class="contact-embed" aria-label="Faster project inquiry form">
-          <p class="contact-form-label">For a faster response, start here.</p>
-          <script src="https://doorway-app.pages.dev/embed.js" data-door="nexteon" async></script>
+          <button class="button contact-form-toggle" id="contact-form-toggle" type="button" aria-controls="contact-form-panel" aria-expanded="false">Use project form</button>
         </div>
       </div>
+      <div class="contact-form-panel" id="contact-form-panel" role="region" aria-label="Project inquiry form" hidden></div>
     </section>
   </main>
   <footer class="nex-site-footer" id="site-footer">
@@ -276,6 +281,22 @@
         const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + (event.key === 'ArrowDown' || event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
         selectPath(tabs[next], true);
       });
+    });
+    const contactFormToggle = document.getElementById('contact-form-toggle');
+    const contactFormPanel = document.getElementById('contact-form-panel');
+    contactFormToggle.addEventListener('click', () => {
+      const opening = contactFormPanel.hidden;
+      contactFormPanel.hidden = !opening;
+      contactFormToggle.setAttribute('aria-expanded', String(opening));
+      contactFormToggle.textContent = opening ? 'Hide project form' : 'Use project form';
+      if (opening && !contactFormPanel.querySelector('script')) {
+        const embed = document.createElement('script');
+        embed.src = 'https://doorway-app.pages.dev/embed.js';
+        embed.dataset.door = 'nexteon';
+        embed.async = true;
+        contactFormPanel.appendChild(embed);
+      }
+      if (opening) contactFormPanel.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     });
   </script>
 </body>
