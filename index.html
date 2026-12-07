@@ -835,10 +835,13 @@
     }
 
     /* The headline fills from the bottom as the hero scrolls away. */
+    .hero { height:190vh; display:block; padding:0 2rem; }
+    .hero-stage { position:sticky; top:0; height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; }
     .hero h1 .hero-liquid-line { display:block; position:relative; width:max-content; max-width:100%; margin-inline:auto; color:var(--text-main); -webkit-text-stroke:0; opacity:1; }
-    .hero h1 .hero-liquid-future { color:var(--text-main); -webkit-text-stroke:0; }
-    .hero-liquid-line::after { content:attr(data-text); position:absolute; inset:0; color:var(--accent-primary); -webkit-text-stroke:0; opacity:var(--liquid-opacity,0); pointer-events:none; white-space:nowrap; clip-path:polygon(0 calc(100% - var(--liquid-fill,0%) + 5px),10% calc(100% - var(--liquid-fill,0%) - 3px),22% calc(100% - var(--liquid-fill,0%) + 2px),35% calc(100% - var(--liquid-fill,0%) - 5px),49% calc(100% - var(--liquid-fill,0%) + 3px),63% calc(100% - var(--liquid-fill,0%) - 2px),77% calc(100% - var(--liquid-fill,0%) + 4px),89% calc(100% - var(--liquid-fill,0%) - 4px),100% calc(100% - var(--liquid-fill,0%) + 3px),100% 100%,0 100%); }
-    @media (prefers-reduced-motion:reduce) { .hero-liquid-line::after { opacity:1; clip-path:none; } }
+    .hero h1 .hero-liquid-future { color:transparent; -webkit-text-stroke:1.6px var(--text-main); }
+    .hero-liquid-line::after { content:attr(data-text); position:absolute; inset:0; color:var(--accent-primary); -webkit-text-stroke:0; opacity:var(--liquid-opacity,0); pointer-events:none; white-space:nowrap; filter:drop-shadow(0 0 9px rgba(0,71,255,.16)); clip-path:polygon(0 0,calc(var(--liquid-fill,0%) + 9px) 0,calc(var(--liquid-fill,0%) + 2px) 29%,calc(var(--liquid-fill,0%) + 7px) 54%,calc(var(--liquid-fill,0%) - 9px) 100%,0 100%); }
+    @media (max-width:640px) { .hero { height:170svh; min-height:0; padding:0 1.15rem; } .hero-stage { height:100svh; padding:5rem 0 2rem; } }
+    @media (prefers-reduced-motion:reduce) { .hero-liquid-line::after { opacity:1; clip-path:none; filter:none; } }
 
     /* ===== PAIRED CTAS ===== */
 
@@ -1525,14 +1528,11 @@
       }
 
       .hero {
-        height: auto;
+        height: 170svh;
 
-        min-height: 88svh;
+        min-height: 0;
 
-        padding:
-          8.2rem
-          1.15rem
-          4.5rem;
+        padding: 0 1.15rem;
       }
 
       .hero-label {
@@ -1760,6 +1760,7 @@
   <!-- HERO -->
 
   <section class="hero">
+    <div class="hero-stage">
 
     <div class="hero-label">
       [ EST. 2022 ]
@@ -1808,6 +1809,7 @@
 
       </div>
 
+    </div>
     </div>
 
   </section>
@@ -2685,7 +2687,7 @@
       let frame = 0;
       const clamp = value => Math.max(0, Math.min(1, value));
       const render = progress => {
-        const fills = [clamp(progress * 2 - 1), clamp(progress * 2)];
+        const fills = [clamp(progress * 2), clamp(progress * 2 - 1)];
         lines.forEach((line, index) => {
           line.style.setProperty('--liquid-fill', `${(fills[index] * 110).toFixed(2)}%`);
           line.style.setProperty('--liquid-opacity', fills[index] > .002 ? '1' : '0');
@@ -2699,7 +2701,9 @@
       };
       const update = () => {
         if (reducedMotion.matches) { render(1); return; }
-        target = clamp(window.scrollY / (window.innerHeight * .9));
+        const hero = document.querySelector('.hero');
+        const distance = Math.max(1, hero.offsetHeight - window.innerHeight);
+        target = clamp((window.scrollY - hero.offsetTop) / distance);
         if (!frame) frame = requestAnimationFrame(tick);
       };
       window.addEventListener('scroll', update, { passive:true });
