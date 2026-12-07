@@ -2699,7 +2699,7 @@
       };
       const update = () => {
         if (reducedMotion.matches) { render(1); return; }
-        target = clamp(window.scrollY / (window.innerHeight * .48));
+        target = clamp(window.scrollY / (window.innerHeight * .9));
         if (!frame) frame = requestAnimationFrame(tick);
       };
       window.addEventListener('scroll', update, { passive:true });
