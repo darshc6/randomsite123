@@ -784,397 +784,61 @@
 
 
     /* ===== WORK WITH US ===== */
-
-    .work-section {
-      max-width: 1200px;
-
-      margin: 0 auto;
-
-      padding:
-        4rem
-        2rem
-        7rem;
-
-      position: relative;
-
-      z-index: 5;
+    .studio-section { max-width:1200px; margin:0 auto; padding:3.3rem 2rem 6rem; position:relative; z-index:5; }
+    .studio-intro { padding:0 0 1.9rem; }
+    .studio-kicker { margin:0 0 .8rem; color:var(--accent-primary); font-size:.91rem; font-weight:600; }
+    .studio-title { margin:0; font-size:clamp(2.45rem,4vw,4rem); font-weight:600; letter-spacing:-.058em; line-height:1.04; }
+    .studio-title span { color:var(--accent-primary); }
+    .studio-lede { max-width:800px; margin:1rem 0 0; color:#414b5d; font-size:1.04rem; line-height:1.55; }
+    .studio-explorer { display:grid; grid-template-columns:minmax(280px,.36fr) minmax(0,.64fr); overflow:hidden; border-radius:26px; background:#111725; box-shadow:0 22px 58px rgba(13,29,67,.12); }
+    .studio-tabs { display:flex; flex-direction:column; gap:8px; padding:17px; border-right:1px solid rgba(255,255,255,.12); background:linear-gradient(150deg,#121b2e,#0e1421); }
+    .studio-tab { flex:1; display:flex; align-items:center; gap:17px; width:100%; min-height:84px; padding:17px 19px; border:1px solid transparent; border-radius:16px; background:transparent; color:#e2e8f5; text-align:left; font:inherit; cursor:pointer; transition:background .25s ease,color .25s ease,transform .25s var(--transition); }
+    .studio-tab:hover { background:rgba(255,255,255,.08); transform:translateX(3px); }
+    .studio-tab[aria-selected="true"] { background:#f7f9ff; color:#141723; }
+    .studio-tab[aria-selected="true"]:hover { background:#fff; }
+    .studio-tab-number { flex:none; color:#8eabef; font-family:'Space Mono',monospace; font-size:.74rem; }
+    .studio-tab[aria-selected="true"] .studio-tab-number { color:var(--accent-primary); }
+    .studio-tab strong { display:block; font-size:1.12rem; font-weight:600; line-height:1.2; }
+    .studio-tab small { display:block; margin-top:5px; color:#9facbf; font-size:.82rem; line-height:1.3; }
+    .studio-tab[aria-selected="true"] small { color:#596579; }
+    .studio-panel { min-height:348px; display:flex; flex-direction:column; align-items:flex-start; padding:clamp(30px,4vw,52px); background:radial-gradient(circle at 100% 0,rgba(0,71,255,.3),transparent 52%),#111725; color:#fff; animation:studio-panel-in .34s var(--transition) both; }
+    .studio-panel[hidden] { display:none; }
+    .studio-panel-kicker { margin:0 0 1.1rem; color:#9ab5ff; font-family:'Space Mono',monospace; font-size:.71rem; letter-spacing:.01em; }
+    .studio-panel h3 { max-width:650px; margin:0; font-size:clamp(2.2rem,3.5vw,3.5rem); font-weight:600; line-height:1.04; letter-spacing:-.06em; }
+    .studio-panel-copy { max-width:640px; margin:1.15rem 0 0; color:#c7d1e1; font-size:1.02rem; line-height:1.55; }
+    .studio-panel-footer { display:flex; flex-wrap:wrap; align-items:center; gap:15px 22px; margin-top:auto; padding-top:1.5rem; }
+    .studio-panel-footer a { display:inline-flex; align-items:center; gap:14px; min-height:46px; padding:.75rem 1.2rem; border-radius:999px; background:#fff; color:#141723; text-decoration:none; font-weight:600; transition:background .25s ease,transform .25s var(--transition); }
+    .studio-panel-footer a:hover { background:#dce7ff; transform:translateY(-2px); }
+    .studio-panel-footer span { color:#9faec8; font-size:.83rem; }
+    .studio-panel-footer a span { color:inherit; font-size:1.1rem; line-height:1; }
+    @keyframes studio-panel-in { from { opacity:.5; transform:translateY(8px); } to { opacity:1; transform:none; } }
+    @media (max-width:760px) {
+      .studio-section { padding:2rem 1rem 4.5rem; }
+      .studio-intro { padding-bottom:1.4rem; }
+      .studio-title { font-size:clamp(2.1rem,8vw,3.15rem); line-height:1.03; }
+      .studio-lede { font-size:.94rem; line-height:1.5; }
+      .studio-explorer { grid-template-columns:1fr; border-radius:21px; }
+      .studio-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; padding:9px; border-right:0; border-bottom:1px solid rgba(255,255,255,.12); }
+      .studio-tab { display:block; min-height:58px; padding:12px 9px; text-align:center; border-radius:12px; }
+      .studio-tab:hover { transform:none; }
+      .studio-tab-number,.studio-tab small { display:none; }
+      .studio-tab strong { font-size:.88rem; }
+      .studio-panel { min-height:0; padding:27px 22px 30px; }
+      .studio-panel-kicker { margin-bottom:.8rem; font-size:.64rem; }
+      .studio-panel h3 { font-size:clamp(2rem,8vw,2.7rem); }
+      .studio-panel-copy { margin-top:.85rem; font-size:.93rem; line-height:1.48; }
+      .studio-panel-footer { padding-top:1.4rem; }
+      .studio-panel-footer span { font-size:.77rem; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .studio-tab,.studio-panel,.studio-panel-footer a { animation:none; transition:none; }
     }
 
-    .work-shell {
-      overflow: hidden;
-
-      border:
-        1px
-        solid
-        rgba(
-          0,
-          0,
-          0,
-          0.08
-        );
-
-      border-radius: 28px;
-
-      background:
-        rgba(
-          255,
-          255,
-          255,
-          0.58
-        );
-
-      backdrop-filter:
-        blur(16px);
-
-      -webkit-backdrop-filter:
-        blur(16px);
-
-      box-shadow:
-        0
-        16px
-        46px
-        rgba(
-          0,
-          0,
-          0,
-          0.045
-        );
-    }
-
-    .work-top {
-      display: grid;
-
-      grid-template-columns:
-        minmax(
-          0,
-          1.05fr
-        )
-        minmax(
-          300px,
-          .78fr
-        );
-
-      gap:
-        clamp(
-          2rem,
-          5vw,
-          5rem
-        );
-
-      align-items: end;
-
-      padding:
-        clamp(
-          2rem,
-          4.5vw,
-          3.75rem
-        );
-
-      border-bottom:
-        1px
-        solid
-        rgba(
-          0,
-          0,
-          0,
-          0.08
-        );
-
-      background:
-        rgba(
-          255,
-          255,
-          255,
-          0.26
-        );
-    }
-
-    .work-kicker {
-      font-family:
-        'Space Mono',
-        monospace;
-
-      font-size: 0.7rem;
-
-      color: var(--accent-primary);
-
-      text-transform: uppercase;
-
-      letter-spacing: 0.08em;
-
-      margin-bottom: 1rem;
-    }
-
-    .work-title {
-      font-size:
-        clamp(
-          2.8rem,
-          5.4vw,
-          5.2rem
-        );
-
-      line-height: .94;
-
-      font-weight: 700;
-
-      letter-spacing: -0.052em;
-
-      max-width: 670px;
-    }
-
-    .work-intro {
-      color: var(--text-muted);
-
-      font-size: 1.05rem;
-
-      line-height: 1.65;
-
-      max-width: 470px;
-
-      justify-self: end;
-    }
-
-    .work-intro strong {
-      color: var(--text-main);
-
-      font-weight: 600;
-    }
-
-    .work-services {
-      display: block;
-
-      padding:
-        0
-        1.15rem;
-    }
-
-    .work-service {
-      display: grid;
-
-      grid-template-columns:
-        110px
-        minmax(
-          210px,
-          .55fr
-        )
-        minmax(
-          280px,
-          1fr
-        );
-
-      gap: 1.6rem;
-
-      align-items: center;
-
-      min-height: 112px;
-
-      padding:
-        1.5rem
-        .65rem;
-
-      border-bottom:
-        1px
-        solid
-        rgba(
-          0,
-          0,
-          0,
-          0.075
-        );
-
-      transition:
-        background
-        .28s
-        var(--transition),
-        padding
-        .28s
-        var(--transition);
-
-      border-radius: 16px;
-    }
-
-    .work-service:last-child {
-      border-bottom: none;
-    }
-
-    .work-service:hover {
-      background:
-        rgba(
-          255,
-          255,
-          255,
-          .76
-        );
-
-      padding-left: 1rem;
-      padding-right: 1rem;
-    }
-
-    .work-service-index {
-      font-family:
-        'Space Mono',
-        monospace;
-
-      font-size: 0.68rem;
-
-      line-height: 1.45;
-
-      color: var(--text-muted);
-
-      text-transform: uppercase;
-
-      letter-spacing: .04em;
-
-      margin: 0;
-    }
-
-    .work-service h3 {
-      font-size:
-        clamp(
-          1.3rem,
-          2vw,
-          1.75rem
-        );
-
-      letter-spacing: -0.035em;
-
-      margin: 0;
-
-      font-weight: 600;
-    }
-
-    .work-service p {
-      color: var(--text-muted);
-
-      font-size: .96rem;
-
-      line-height: 1.58;
-
-      max-width: 560px;
-
-      margin: 0;
-    }
-
-    .work-bottom {
-      display: flex;
-
-      justify-content:
-        space-between;
-
-      align-items: center;
-
-      gap: 2rem;
-
-      padding:
-        1.4rem
-        1.8rem
-        1.55rem;
-
-      border-top:
-        1px
-        solid
-        rgba(
-          0,
-          0,
-          0,
-          0.08
-        );
-
-      background:
-        rgba(
-          255,
-          255,
-          255,
-          0.32
-        );
-    }
-
-    .work-bottom-note {
-      font-family:
-        'Space Mono',
-        monospace;
-
-      font-size: 0.68rem;
-
-      line-height: 1.55;
-
-      text-transform: uppercase;
-
-      letter-spacing: .035em;
-
-      color: var(--text-muted);
-
-      max-width: 560px;
-    }
-
-    .work-cta {
-      flex-shrink: 0;
-
-      display: inline-flex;
-
-      align-items: center;
-
-      justify-content: center;
-
-      gap: .65rem;
-
-      min-height: 48px;
-
-      padding:
-        .9rem
-        1.45rem;
-
-      border-radius: 999px;
-
-      background: var(--text-main);
-
-      color: white;
-
-      text-decoration: none;
-
-      font-weight: 600;
-
-      transition:
-        transform
-        .3s
-        var(--transition),
-        background
-        .3s
-        var(--transition),
-        box-shadow
-        .3s
-        var(--transition);
-
-      box-shadow:
-        0
-        8px
-        22px
-        rgba(
-          0,
-          0,
-          0,
-          .09
-        );
-    }
-
-    .work-cta:hover {
-      background: var(--accent-primary);
-
-      transform:
-        translateY(-2px);
-
-      box-shadow:
-        0
-        12px
-        30px
-        rgba(
-          0,
-          71,
-          255,
-          .18
-        );
-    }
-
+    /* The headline fills from the bottom as the hero scrolls away. */
+    .hero h1 .hero-liquid-line { display:block; position:relative; width:max-content; max-width:100%; margin-inline:auto; color:var(--text-main); -webkit-text-stroke:0; opacity:1; }
+    .hero h1 .hero-liquid-future { color:transparent; -webkit-text-stroke:2px var(--text-main); }
+    .hero-liquid-line::after { content:attr(data-text); position:absolute; inset:0; color:var(--accent-primary); -webkit-text-stroke:0; opacity:var(--liquid-opacity,0); pointer-events:none; white-space:nowrap; clip-path:polygon(0 calc(100% - var(--liquid-fill,0%) + 5px),10% calc(100% - var(--liquid-fill,0%) - 3px),22% calc(100% - var(--liquid-fill,0%) + 2px),35% calc(100% - var(--liquid-fill,0%) - 5px),49% calc(100% - var(--liquid-fill,0%) + 3px),63% calc(100% - var(--liquid-fill,0%) - 2px),77% calc(100% - var(--liquid-fill,0%) + 4px),89% calc(100% - var(--liquid-fill,0%) - 4px),100% calc(100% - var(--liquid-fill,0%) + 3px),100% 100%,0 100%); }
+    @media (prefers-reduced-motion:reduce) { .hero-liquid-line::after { opacity:1; clip-path:none; } }
 
     /* ===== PAIRED CTAS ===== */
 
@@ -1881,7 +1545,7 @@
         font-size:
           clamp(
             3.2rem,
-            16vw,
+            13vw,
             4.6rem
           );
 
@@ -2041,49 +1705,6 @@
     }
 
 
-    /* Work with us: a unified introduction and three clear offerings. */
-    .work-section { padding-top: 2.5rem; padding-bottom: 4rem; }
-    .work-shell { border-radius: 24px; box-shadow: 0 10px 35px rgba(0,0,0,.025); }
-    .work-top { display: block; padding: clamp(1.5rem, 3.5vw, 2.75rem); background: transparent; }
-    .work-kicker { margin-bottom: .9rem; }
-    .work-title { max-width:none; white-space:nowrap; font-size:clamp(2.1rem,3.2vw,3.7rem); line-height:1.04; font-weight:600; letter-spacing:-.05em; }
-    .work-title span { color: var(--accent-primary); }
-    .work-intro { justify-self: start; max-width: 720px; margin-top: 1.15rem; font-size: 1rem; line-height: 1.6; }
-    .work-services { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); padding: 0; }
-    .work-service, .work-service:hover { display: block; min-height: 0; padding: 1.8rem clamp(1.4rem,2.6vw,2.75rem); border-radius: 0; border-bottom: 0; background: transparent; }
-    .work-service + .work-service { border-left: 1px solid rgba(0,0,0,.08); }
-    .work-service-index { color: var(--accent-primary); margin-bottom: 1.35rem; }
-    .work-service h3 { font-size: clamp(1.35rem,2vw,1.65rem); line-height: 1.15; margin-bottom: .8rem; }
-    .work-service p { font-size: .93rem; line-height: 1.6; }
-    .work-bottom { padding: 1.25rem clamp(1.5rem,3.5vw,2.75rem); gap: 1rem; background: rgba(0,71,255,.025); }
-    .work-bottom-note { font-family: 'Outfit',sans-serif; text-transform: none; letter-spacing: 0; font-size: .9rem; }
-    @media (max-width: 700px) {
-      .work-services { grid-template-columns: 1fr; }
-      .work-service, .work-service:hover { padding: 1.4rem 1.5rem; }
-      .work-service + .work-service { border-left: 0; border-top: 1px solid rgba(0,0,0,.08); }
-      .work-service-index { margin-bottom: .65rem; }
-      .work-service h3 { margin-bottom: .55rem; }
-      .work-bottom { align-items: stretch; }
-      .work-title { font-size: clamp(2.3rem,9vw,3rem); }
-    }
-
-    /* A calmer, shorter Work with us section on smaller screens */
-    @media (max-width: 900px) {
-      .work-section { padding: 1.7rem .85rem 2.8rem; }
-      .work-services { grid-template-columns: 1fr; }
-      .work-service + .work-service { border-left: 0; border-top: 1px solid rgba(0,0,0,.08); }
-      .work-shell { border-radius: 20px; }
-      .work-top { padding: 1.35rem 1.2rem 1.25rem; }
-      .work-kicker { font-size: .63rem; margin-bottom: .6rem; }
-      .work-title { font-size: clamp(1.85rem, 7.2vw, 2.3rem); line-height: 1.04; max-width: 18ch; white-space:normal; }
-      .work-intro { margin-top: .85rem; max-width: 46ch; font-size: .87rem; line-height: 1.48; }
-      .work-service, .work-service:hover { padding: 1rem 1.2rem; }
-      .work-service-index { font-size: .59rem; margin-bottom: .38rem; }
-      .work-service h3 { font-size: 1.16rem; margin-bottom: .35rem; }
-      .work-service p { font-size: .83rem; line-height: 1.45; }
-      .work-bottom { padding: 1rem 1.2rem; }
-      .work-bottom-note { font-size: .82rem; line-height: 1.35; }
-    }
   </style>
   <link rel="stylesheet" href="/site-header.css">
   <script src="/site-header.js" defer></script>
@@ -2145,13 +1766,9 @@
     </div>
 
 
-    <h1>
-      BUILDING THE
-      <br>
-
-      <span>
-        FUTURE
-      </span>
+    <h1 aria-label="Building the future">
+      <span class="hero-liquid-line" data-text="BUILDING THE">BUILDING THE</span>
+      <span class="hero-liquid-line hero-liquid-future" data-text="FUTURE">FUTURE</span>
     </h1>
 
 
@@ -2323,116 +1940,25 @@
 
 
   <!-- WORK WITH US -->
-
-  <section
-    id="work-with-us"
-    class="work-section"
-  >
-
-    <div class="work-shell reveal">
-
-
-      <div class="work-top">
-
-        <div>
-
-          <div class="work-kicker">
-            Work with us
-          </div>
-
-          <h2 class="work-title">
-            Exceptional products. <span>Thoughtfully built.</span>
-          </h2>
-
-        </div>
-
-
-        <p class="work-intro">NEXTEON Labs designs and builds iOS apps, websites, and practical AI products. Strategy, design, and engineering from first idea to launch.</p>
-
-      </div>
-
-
-      <div class="work-services">
-
-
-        <div class="work-service">
-
-          <div class="work-service-index">
-            01 / Build
-          </div>
-
-          <h3>
-            Product development
-          </h3>
-
-          <p>
-            From concept and UX to engineering, launch, and iteration. Flat project rates available.
-          </p>
-
-        </div>
-
-
-        <div class="work-service">
-
-          <div class="work-service-index">
-            02 / Optimize
-          </div>
-
-          <h3>
-            Cost optimization
-          </h3>
-
-          <p>
-            Find unnecessary spend in your architecture, infrastructure, and workflow.
-          </p>
-
-        </div>
-
-
-        <div class="work-service">
-
-          <div class="work-service-index">
-            03 / Advise
-          </div>
-
-          <h3>
-            Product consulting
-          </h3>
-
-          <p>
-            Clear direction on product strategy, design, AI, and technical decisions.
-          </p>
-
-        </div>
-
-      </div>
-
-
-      <div class="work-bottom">
-
-        <div class="work-bottom-note">
-          Flexible engagements. Clear scope. Flat project rates available.
-        </div>
-
-
-        <a
-          class="work-cta"
-          href="/start-project/"
-        >
-
-          Start a project
-
-          <i
-            data-lucide="arrow-up-right"
-            size="16"
-          ></i>
-
-        </a>
-
-      </div>
-
+  <section id="work-with-us" class="studio-section" aria-labelledby="studio-title">
+    <div class="studio-intro reveal">
+      <p class="studio-kicker">Work with us</p>
+      <h2 id="studio-title" class="studio-title">Exceptional products. <span>Thoughtfully built.</span></h2>
+      <p class="studio-lede">NEXTEON Labs brings strategy, design, and engineering together for apps, websites, and practical AI products.</p>
     </div>
 
+    <div class="studio-explorer reveal">
+      <div class="studio-tabs" role="tablist" aria-label="Ways we can help">
+        <button class="studio-tab" role="tab" id="studio-tab-build" aria-controls="studio-panel-build" aria-selected="true" tabindex="0" type="button"><span class="studio-tab-number">01</span><span><strong>Build</strong><small>New products and websites</small></span></button>
+        <button class="studio-tab" role="tab" id="studio-tab-improve" aria-controls="studio-panel-improve" aria-selected="false" tabindex="-1" type="button"><span class="studio-tab-number">02</span><span><strong>Improve</strong><small>Less friction and waste</small></span></button>
+        <button class="studio-tab" role="tab" id="studio-tab-advise" aria-controls="studio-panel-advise" aria-selected="false" tabindex="-1" type="button"><span class="studio-tab-number">03</span><span><strong>Advise</strong><small>Clearer decisions</small></span></button>
+      </div>
+      <div class="studio-panels">
+        <div class="studio-panel" role="tabpanel" id="studio-panel-build" aria-labelledby="studio-tab-build" tabindex="0"><p class="studio-panel-kicker">Product development</p><h3>From first idea to first release.</h3><p class="studio-panel-copy">We shape the scope, design the experience, and build iOS apps and websites through launch and iteration.</p><div class="studio-panel-footer"><a href="/start-project/">Find your path <span aria-hidden="true">↗</span></a><span>Clear scope. Flat project rates available.</span></div></div>
+        <div class="studio-panel" role="tabpanel" id="studio-panel-improve" aria-labelledby="studio-tab-improve" tabindex="0" hidden><p class="studio-panel-kicker">Cost optimization</p><h3>Make what exists work harder.</h3><p class="studio-panel-copy">We find unnecessary spend and friction across your product, infrastructure, and workflow, then focus on the changes that matter.</p><div class="studio-panel-footer"><a href="/start-project/">Find your path <span aria-hidden="true">↗</span></a><span>Focused reviews and practical next steps.</span></div></div>
+        <div class="studio-panel" role="tabpanel" id="studio-panel-advise" aria-labelledby="studio-tab-advise" tabindex="0" hidden><p class="studio-panel-kicker">Product consulting</p><h3>Get a clear way forward.</h3><p class="studio-panel-copy">Bring us into decisions around product strategy, design, practical AI, and technical direction before the next build begins.</p><div class="studio-panel-footer"><a href="/start-project/">Find your path <span aria-hidden="true">↗</span></a><span>Start with the question you need to answer.</span></div></div>
+      </div>
+    </div>
   </section>
 
 
@@ -3125,6 +2651,62 @@
       }
     );
 
+  </script>
+
+  <script>
+    (() => {
+      const tabs = [...document.querySelectorAll('.studio-tab')];
+      const panels = [...document.querySelectorAll('.studio-panel')];
+      const choose = (tab, focus = false) => {
+        tabs.forEach(item => {
+          const active = item === tab;
+          item.setAttribute('aria-selected', String(active));
+          item.tabIndex = active ? 0 : -1;
+        });
+        panels.forEach(panel => { panel.hidden = panel.id !== tab.getAttribute('aria-controls'); });
+        if (focus) tab.focus();
+      };
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => choose(tab));
+        tab.addEventListener('keydown', event => {
+          const keys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
+          if (!keys.includes(event.key)) return;
+          event.preventDefault();
+          const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + ((event.key === 'ArrowRight' || event.key === 'ArrowDown') ? 1 : -1) + tabs.length) % tabs.length;
+          choose(tabs[next], true);
+        });
+      });
+
+      const lines = document.querySelectorAll('.hero-liquid-line');
+      if (lines.length !== 2) return;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let current = 0;
+      let target = 0;
+      let frame = 0;
+      const clamp = value => Math.max(0, Math.min(1, value));
+      const render = progress => {
+        const fills = [clamp(progress * 2 - 1), clamp(progress * 2)];
+        lines.forEach((line, index) => {
+          line.style.setProperty('--liquid-fill', `${(fills[index] * 110).toFixed(2)}%`);
+          line.style.setProperty('--liquid-opacity', fills[index] > .002 ? '1' : '0');
+        });
+      };
+      const tick = () => {
+        current += (target - current) * .16;
+        render(current);
+        if (Math.abs(target - current) > .001) frame = requestAnimationFrame(tick);
+        else { current = target; render(current); frame = 0; }
+      };
+      const update = () => {
+        if (reducedMotion.matches) { render(1); return; }
+        target = clamp(window.scrollY / (window.innerHeight * .48));
+        if (!frame) frame = requestAnimationFrame(tick);
+      };
+      window.addEventListener('scroll', update, { passive:true });
+      window.addEventListener('resize', update);
+      reducedMotion.addEventListener('change', update);
+      update();
+    })();
   </script>
 
   <script src="/site-footer.js" defer></script>

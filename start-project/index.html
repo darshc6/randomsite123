@@ -46,11 +46,13 @@
     .shell { width:min(1180px,calc(100% - 80px)); margin-inline:auto; }
     .mono { font-family:Outfit,sans-serif; font-size:.8rem; font-weight:600; line-height:1.5; letter-spacing:.01em; }
     .eyebrow { color:var(--blue); }
-    .hero { padding:70px 0 62px; }
-    .hero h1 { max-width:990px; margin:21px 0 23px; font-size:clamp(3.65rem,7.2vw,6.6rem); font-weight:600; line-height:.99; letter-spacing:-.075em; }
+    .hero { padding:44px 0 42px; }
+    .hero h1 { margin:14px 0 16px; font-size:clamp(2.9rem,5.2vw,5.3rem); font-weight:600; line-height:1.01; letter-spacing:-.065em; }
     .hero h1 span { color:var(--blue); }
-    .hero-copy { max-width:740px; margin:0; color:#414b5d; font-size:clamp(1.08rem,1.7vw,1.3rem); line-height:1.55; }
-    .hero-actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-top:28px; }
+    .hero-copy { max-width:790px; margin:0; color:#414b5d; font-size:clamp(1rem,1.45vw,1.16rem); line-height:1.5; }
+    .hero-actions { display:flex; align-items:center; flex-wrap:wrap; gap:24px; margin-top:22px; }
+    .hero-contact-link { font-size:.92rem; font-weight:600; text-decoration:none; border-bottom:1px solid currentColor; padding:8px 0 5px; }
+    .hero-contact-link:hover { color:var(--blue); }
     .button { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:12px 20px; border:1px solid var(--ink); border-radius:999px; background:var(--ink); color:#fff; text-decoration:none; font-size:.91rem; font-weight:600; transition:background .22s ease,border-color .22s ease,transform .22s var(--ease); }
     .button:hover { background:var(--blue); border-color:var(--blue); transform:translateY(-2px); }
     .button.light { border-color:var(--line); background:#fff; color:var(--ink); }
@@ -118,7 +120,7 @@
     @keyframes panel-in { from { opacity:.4; transform:translateY(7px); } to { opacity:1; transform:none; } }
     @media (max-width:900px) {
       .shell { width:calc(100% - 48px); }
-      .hero { padding:52px 0 46px; }
+      .hero { padding:36px 0 34px; }
       .path-explorer { grid-template-columns:minmax(205px,.4fr) minmax(0,1fr); }
       .path-menu { padding:16px; }
       .path-tab { padding:14px; }
@@ -131,10 +133,10 @@
     @media (max-width:720px) {
       html { scroll-padding-top:82px; }
       .shell { width:calc(100% - 36px); }
-      .hero { padding:40px 0 38px; }
-      .hero h1 { font-size:clamp(2.8rem,10vw,4.7rem); margin:15px 0 17px; }
-      .hero-copy { font-size:1rem; line-height:1.5; }
-      .hero-actions { margin-top:23px; }
+      .hero { padding:28px 0 30px; }
+      .hero h1 { font-size:clamp(2.65rem,9vw,3.7rem); margin:12px 0 14px; }
+      .hero-copy { font-size:.96rem; line-height:1.48; }
+      .hero-actions { margin-top:19px; }
       .section-intro p,.process-head p { margin-top:10px; }
       .path-section { padding-bottom:50px; }
       .path-explorer { display:block; border-radius:22px; }
@@ -192,11 +194,11 @@
   <main id="main">
     <section class="hero shell" aria-labelledby="hero-title">
       <div class="eyebrow mono">Work with us</div>
-      <h1 id="hero-title">Build something<br><span>worth using.</span></h1>
-      <p class="hero-copy">A website that brings in customers. An app people return to. The first version of an idea worth testing. We help you find the right shape for it, then design and build it with care.</p>
+      <h1 id="hero-title">Build something <span>worth using.</span></h1>
+      <p class="hero-copy">Websites people trust, apps they return to, and first versions worth testing. We shape the right product, then design and build it with care.</p>
       <div class="hero-actions">
         <a class="button" href="#paths">Find your path</a>
-        <a class="button light" href="#contact">Talk to us</a>
+        <a class="hero-contact-link" href="#contact">Talk to us</a>
       </div>
     </section>
 
