@@ -836,7 +836,7 @@
 
     /* The headline fills from the bottom as the hero scrolls away. */
     .hero h1 .hero-liquid-line { display:block; position:relative; width:max-content; max-width:100%; margin-inline:auto; color:var(--text-main); -webkit-text-stroke:0; opacity:1; }
-    .hero h1 .hero-liquid-future { color:transparent; -webkit-text-stroke:2px var(--text-main); }
+    .hero h1 .hero-liquid-future { color:var(--text-main); -webkit-text-stroke:0; }
     .hero-liquid-line::after { content:attr(data-text); position:absolute; inset:0; color:var(--accent-primary); -webkit-text-stroke:0; opacity:var(--liquid-opacity,0); pointer-events:none; white-space:nowrap; clip-path:polygon(0 calc(100% - var(--liquid-fill,0%) + 5px),10% calc(100% - var(--liquid-fill,0%) - 3px),22% calc(100% - var(--liquid-fill,0%) + 2px),35% calc(100% - var(--liquid-fill,0%) - 5px),49% calc(100% - var(--liquid-fill,0%) + 3px),63% calc(100% - var(--liquid-fill,0%) - 2px),77% calc(100% - var(--liquid-fill,0%) + 4px),89% calc(100% - var(--liquid-fill,0%) - 4px),100% calc(100% - var(--liquid-fill,0%) + 3px),100% 100%,0 100%); }
     @media (prefers-reduced-motion:reduce) { .hero-liquid-line::after { opacity:1; clip-path:none; } }
 
