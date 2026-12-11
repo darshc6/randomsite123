@@ -785,54 +785,57 @@
 
     /* ===== WORK WITH US ===== */
     .studio-section { max-width:1200px; margin:0 auto; padding:3.3rem 2rem 6rem; position:relative; z-index:5; }
-    .studio-intro { padding:0 0 1.9rem; }
-    .studio-kicker { margin:0 0 .8rem; color:var(--accent-primary); font-size:.91rem; font-weight:600; }
+    .studio-intro { padding:0 0 1.8rem; }
+    .studio-kicker { margin:0 0 .65rem; color:var(--accent-primary); font-size:.91rem; font-weight:600; }
     .studio-title { margin:0; font-size:clamp(2.45rem,4vw,4rem); font-weight:600; letter-spacing:-.058em; line-height:1.04; }
     .studio-title span { color:var(--accent-primary); }
-    .studio-lede { max-width:800px; margin:1rem 0 0; color:#414b5d; font-size:1.04rem; line-height:1.55; }
-    .studio-explorer { display:grid; grid-template-columns:minmax(280px,.36fr) minmax(0,.64fr); overflow:hidden; border-radius:26px; background:#111725; box-shadow:0 22px 58px rgba(13,29,67,.12); }
-    .studio-tabs { display:flex; flex-direction:column; gap:8px; padding:17px; border-right:1px solid rgba(255,255,255,.12); background:linear-gradient(150deg,#121b2e,#0e1421); }
-    .studio-tab { flex:1; display:flex; align-items:center; gap:17px; width:100%; min-height:84px; padding:17px 19px; border:1px solid transparent; border-radius:16px; background:transparent; color:#e2e8f5; text-align:left; font:inherit; cursor:pointer; transition:background .25s ease,color .25s ease,transform .25s var(--transition); }
-    .studio-tab:hover { background:rgba(255,255,255,.08); transform:translateX(3px); }
-    .studio-tab[aria-selected="true"] { background:#f7f9ff; color:#141723; }
-    .studio-tab[aria-selected="true"]:hover { background:#fff; }
-    .studio-tab-number { flex:none; color:#8eabef; font-family:'Space Mono',monospace; font-size:.74rem; }
+    .studio-lede { max-width:800px; margin:.8rem 0 0; color:#414b5d; font-size:1.04rem; line-height:1.5; }
+    .studio-explorer { display:grid; grid-template-columns:minmax(260px,.34fr) minmax(0,.66fr); border-top:1px solid #aebbd4; border-bottom:1px solid #aebbd4; background:#f8faff; }
+    .studio-tabs { display:flex; flex-direction:column; border-right:1px solid #cfd8e8; }
+    .studio-tab { position:relative; flex:1; display:flex; align-items:center; gap:18px; width:100%; min-height:96px; padding:20px 22px 20px 26px; border:0; border-bottom:1px solid #d7deeb; background:transparent; color:#4b566c; text-align:left; font:inherit; cursor:pointer; transition:background .25s ease,color .25s ease,padding-left .3s var(--transition); }
+    .studio-tab:last-child { border-bottom:0; }
+    .studio-tab::before { content:""; position:absolute; left:0; top:20%; bottom:20%; width:3px; border-radius:2px; background:var(--accent-primary); transform:scaleY(0); transition:transform .3s var(--transition); }
+    .studio-tab:hover { background:#f0f4ff; color:#141723; }
+    .studio-tab[aria-selected="true"] { background:#edf3ff; color:#141723; padding-left:31px; }
+    .studio-tab[aria-selected="true"]::before { transform:scaleY(1); }
+    .studio-tab-number { flex:none; color:#72809b; font-family:'Space Mono',monospace; font-size:.73rem; }
     .studio-tab[aria-selected="true"] .studio-tab-number { color:var(--accent-primary); }
-    .studio-tab strong { display:block; font-size:1.12rem; font-weight:600; line-height:1.2; }
-    .studio-tab small { display:block; margin-top:5px; color:#9facbf; font-size:.82rem; line-height:1.3; }
-    .studio-tab[aria-selected="true"] small { color:#596579; }
-    .studio-panel { min-height:348px; display:flex; flex-direction:column; align-items:flex-start; padding:clamp(30px,4vw,52px); background:radial-gradient(circle at 100% 0,rgba(0,71,255,.3),transparent 52%),#111725; color:#fff; animation:studio-panel-in .34s var(--transition) both; }
+    .studio-tab strong { display:block; font-size:1.19rem; font-weight:600; line-height:1.16; }
+    .studio-tab small { display:block; margin-top:5px; color:#626d80; font-size:.82rem; line-height:1.25; }
+    .studio-panels { min-width:0; }
+    .studio-panel { min-height:290px; display:flex; flex-direction:column; align-items:flex-start; padding:clamp(28px,3.4vw,43px) clamp(30px,4vw,50px); color:#141723; animation:studio-panel-in .32s var(--transition) both; }
     .studio-panel[hidden] { display:none; }
-    .studio-panel-kicker { margin:0 0 1.1rem; color:#9ab5ff; font-family:'Space Mono',monospace; font-size:.71rem; letter-spacing:.01em; }
-    .studio-panel h3 { max-width:650px; margin:0; font-size:clamp(2.2rem,3.5vw,3.5rem); font-weight:600; line-height:1.04; letter-spacing:-.06em; }
-    .studio-panel-copy { max-width:640px; margin:1.15rem 0 0; color:#c7d1e1; font-size:1.02rem; line-height:1.55; }
-    .studio-panel-footer { display:flex; flex-wrap:wrap; align-items:center; gap:15px 22px; margin-top:auto; padding-top:1.5rem; }
-    .studio-panel-footer a { display:inline-flex; align-items:center; gap:14px; min-height:46px; padding:.75rem 1.2rem; border-radius:999px; background:#fff; color:#141723; text-decoration:none; font-weight:600; transition:background .25s ease,transform .25s var(--transition); }
-    .studio-panel-footer a:hover { background:#dce7ff; transform:translateY(-2px); }
-    .studio-panel-footer span { color:#9faec8; font-size:.83rem; }
-    .studio-panel-footer a span { color:inherit; font-size:1.1rem; line-height:1; }
-    @keyframes studio-panel-in { from { opacity:.5; transform:translateY(8px); } to { opacity:1; transform:none; } }
+    .studio-panel-kicker { margin:0 0:.7rem; color:var(--accent-primary); font-size:.82rem; font-weight:600; }
+    .studio-panel h3 { max-width:650px; margin:0; font-size:clamp(2rem,3vw,2.9rem); font-weight:600; line-height:1.08; letter-spacing:-.052em; }
+    .studio-panel-copy { max-width:610px; margin:.85rem 0 0; color:#4b566a; font-size:1rem; line-height:1.52; }
+    .studio-panel-footer { display:flex; width:100%; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 24px; margin-top:auto; padding-top:1.45rem; }
+    .studio-panel-footer > span { color:#53627a; font-size:.81rem; }
+    .studio-panel-footer a { display:inline-flex; align-items:center; gap:8px; color:var(--accent-primary); text-decoration:none; font-size:.95rem; font-weight:600; border-bottom:1px solid transparent; padding-bottom:3px; transition:border-color .2s ease,gap .25s var(--transition); }
+    .studio-panel-footer a:hover { border-color:currentColor; gap:13px; }
+    .studio-panel-footer a span { font-size:1.1rem; line-height:1; }
+    @keyframes studio-panel-in { from { opacity:.4; transform:translateY(7px); } to { opacity:1; transform:none; } }
     @media (max-width:760px) {
       .studio-section { padding:2rem 1rem 4.5rem; }
-      .studio-intro { padding-bottom:1.4rem; }
+      .studio-intro { padding-bottom:1.3rem; }
       .studio-title { font-size:clamp(2.1rem,8vw,3.15rem); line-height:1.03; }
-      .studio-lede { font-size:.94rem; line-height:1.5; }
-      .studio-explorer { grid-template-columns:1fr; border-radius:21px; }
-      .studio-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; padding:9px; border-right:0; border-bottom:1px solid rgba(255,255,255,.12); }
-      .studio-tab { display:block; min-height:58px; padding:12px 9px; text-align:center; border-radius:12px; }
-      .studio-tab:hover { transform:none; }
+      .studio-lede { font-size:.94rem; line-height:1.48; }
+      .studio-explorer { grid-template-columns:1fr; }
+      .studio-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-right:0; border-bottom:1px solid #cfd8e8; }
+      .studio-tab { display:block; min-height:54px; padding:13px 6px; border-bottom:0; border-right:1px solid #d7deeb; text-align:center; }
+      .studio-tab:last-child { border-right:0; }
+      .studio-tab::before { top:auto; bottom:0; left:15%; right:15%; width:auto; height:3px; transform:scaleX(0); }
+      .studio-tab[aria-selected="true"] { padding-left:6px; }
+      .studio-tab[aria-selected="true"]::before { transform:scaleX(1); }
       .studio-tab-number,.studio-tab small { display:none; }
-      .studio-tab strong { font-size:.88rem; }
-      .studio-panel { min-height:0; padding:27px 22px 30px; }
-      .studio-panel-kicker { margin-bottom:.8rem; font-size:.64rem; }
-      .studio-panel h3 { font-size:clamp(2rem,8vw,2.7rem); }
-      .studio-panel-copy { margin-top:.85rem; font-size:.93rem; line-height:1.48; }
-      .studio-panel-footer { padding-top:1.4rem; }
-      .studio-panel-footer span { font-size:.77rem; }
+      .studio-tab strong { font-size:.91rem; }
+      .studio-panel { min-height:0; padding:25px 20px 27px; }
+      .studio-panel-kicker { margin-bottom:.65rem; font-size:.76rem; }
+      .studio-panel h3 { font-size:clamp(1.9rem,7.4vw,2.55rem); }
+      .studio-panel-copy { margin-top:.8rem; font-size:.93rem; line-height:1.47; }
+      .studio-panel-footer { padding-top:1.2rem; }
+      .studio-panel-footer > span { font-size:.76rem; }
     }
-    @media (prefers-reduced-motion:reduce) {
-      .studio-tab,.studio-panel,.studio-panel-footer a { animation:none; transition:none; }
-    }
+    @media (prefers-reduced-motion:reduce) { .studio-tab,.studio-tab::before,.studio-panel,.studio-panel-footer a { animation:none; transition:none; } }
 
     /* The headline fills from the bottom as the hero scrolls away. */
     .hero, body > .nex-site-header + section.hero { height:calc(300vh - 76px); display:block; padding:0 2rem; }
@@ -1961,9 +1964,9 @@
         <button class="studio-tab" role="tab" id="studio-tab-advise" aria-controls="studio-panel-advise" aria-selected="false" tabindex="-1" type="button"><span class="studio-tab-number">03</span><span><strong>Advise</strong><small>Clearer decisions</small></span></button>
       </div>
       <div class="studio-panels">
-        <div class="studio-panel" role="tabpanel" id="studio-panel-build" aria-labelledby="studio-tab-build" tabindex="0"><p class="studio-panel-kicker">Product development</p><h3>From first idea to first release.</h3><p class="studio-panel-copy">We shape the scope, design the experience, and build iOS apps and websites through launch and iteration.</p><div class="studio-panel-footer"><a href="/start-project/">Find your path <span aria-hidden="true">↗</span></a><span>Clear scope. Flat project rates available.</span></div></div>
-        <div class="studio-panel" role="tabpanel" id="studio-panel-improve" aria-labelledby="studio-tab-improve" tabindex="0" hidden><p class="studio-panel-kicker">Cost optimization</p><h3>Make what exists work harder.</h3><p class="studio-panel-copy">We find unnecessary spend and friction across your product, infrastructure, and workflow, then focus on the changes that matter.</p><div class="studio-panel-footer"><a href="/start-project/">Find your path <span aria-hidden="true">↗</span></a><span>Focused reviews and practical next steps.</span></div></div>
-        <div class="studio-panel" role="tabpanel" id="studio-panel-advise" aria-labelledby="studio-tab-advise" tabindex="0" hidden><p class="studio-panel-kicker">Product consulting</p><h3>Get a clear way forward.</h3><p class="studio-panel-copy">Bring us into decisions around product strategy, design, practical AI, and technical direction before the next build begins.</p><div class="studio-panel-footer"><a href="/start-project/">Find your path <span aria-hidden="true">↗</span></a><span>Start with the question you need to answer.</span></div></div>
+        <div class="studio-panel" role="tabpanel" id="studio-panel-build" aria-labelledby="studio-tab-build" tabindex="0"><p class="studio-panel-kicker">Product development</p><h3>Make the first version count.</h3><p class="studio-panel-copy">We define what belongs in version one, design the key journeys, and build an app or website ready for real customers.</p><div class="studio-panel-footer"><a href="/start-project/">Explore project paths <span aria-hidden="true">↗</span></a><span>Scope · Interface design · Engineering</span></div></div>
+        <div class="studio-panel" role="tabpanel" id="studio-panel-improve" aria-labelledby="studio-tab-improve" tabindex="0" hidden><p class="studio-panel-kicker">Product improvement</p><h3>Find the friction. Fix what matters.</h3><p class="studio-panel-copy">We review where people get stuck and what costs more than it should, then prioritize changes with a clear payoff.</p><div class="studio-panel-footer"><a href="/start-project/">Explore project paths <span aria-hidden="true">↗</span></a><span>Product review · Costs · Workflow</span></div></div>
+        <div class="studio-panel" role="tabpanel" id="studio-panel-advise" aria-labelledby="studio-tab-advise" tabindex="0" hidden><p class="studio-panel-kicker">Product direction</p><h3>Move forward with a clear plan.</h3><p class="studio-panel-copy">Work with us on the decision in front of you: what to build, what to simplify, and which technical approach fits.</p><div class="studio-panel-footer"><a href="/start-project/">Explore project paths <span aria-hidden="true">↗</span></a><span>Scope · Design direction · Technical plan</span></div></div>
       </div>
     </div>
   </section>
