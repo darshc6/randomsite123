@@ -839,7 +839,7 @@
 
     /* The headline fills from the bottom as the hero scrolls away. */
     .hero, body > .nex-site-header + section.hero { height:calc(300vh - 76px); display:block; padding:0 2rem; }
-    .hero-stage { position:sticky; top:0; height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; }
+    .hero-stage { position:sticky; top:0; height:100vh; margin-top:-76px; display:flex; flex-direction:column; justify-content:center; align-items:center; }
     #about.section-container { padding-top:2.25rem; }
     .hero h1 .hero-liquid-line { display:block; position:relative; width:max-content; max-width:100%; margin-inline:auto; color:var(--text-main); -webkit-text-stroke:0; opacity:1; }
     .hero h1 .hero-liquid-future { color:transparent; -webkit-text-stroke:1.6px var(--text-main); }
@@ -848,7 +848,7 @@
       from { clip-path:polygon(0 0,calc(var(--liquid-fill,0%) - 18px) 0,calc(var(--liquid-fill,0%) + 11px) 13%,calc(var(--liquid-fill,0%) + 25px) 28%,calc(var(--liquid-fill,0%) + 3px) 46%,calc(var(--liquid-fill,0%) + 20px) 63%,calc(var(--liquid-fill,0%) - 5px) 81%,calc(var(--liquid-fill,0%) - 25px) 100%,0 100%); }
       to { clip-path:polygon(0 0,calc(var(--liquid-fill,0%) + 7px) 0,calc(var(--liquid-fill,0%) + 26px) 13%,calc(var(--liquid-fill,0%) + 2px) 28%,calc(var(--liquid-fill,0%) + 20px) 46%,calc(var(--liquid-fill,0%) - 9px) 63%,calc(var(--liquid-fill,0%) + 10px) 81%,calc(var(--liquid-fill,0%) - 14px) 100%,0 100%); }
     }
-    @media (max-width:640px) { .hero, body > .nex-site-header + section.hero { height:calc(240svh - 66px); min-height:0; padding:0 1.15rem; } .hero-stage { height:100svh; padding:5rem 0 2rem; } #about.section-container { padding-top:1.5rem; } }
+    @media (max-width:640px) { .hero, body > .nex-site-header + section.hero { height:calc(240svh - 66px); min-height:0; padding:0 1.15rem; } .hero-stage { height:100svh; margin-top:-66px; padding:5rem 0 2rem; } #about.section-container { padding-top:1.5rem; } }
     @media (prefers-reduced-motion:reduce) { .hero-liquid-line::after { opacity:1; clip-path:none; filter:none; animation:none; } }
 
     /* ===== PAIRED CTAS ===== */
@@ -1810,7 +1810,7 @@
           Work with us
 
           <i
-            data-lucide="arrow-up-right"
+            data-lucide="arrow-down"
             size="16"
           ></i>
         </a>
@@ -1883,7 +1883,7 @@
             Work with us
 
             <i
-              data-lucide="arrow-up-right"
+            data-lucide="arrow-down"
               size="16"
             ></i>
           </a>
