@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#eeeae0">
-  <title>Records | MP3 Player - By NEXTEON LLC</title>
-  <meta name="description" content="Browse your Apple Music library with a classic click wheel in Records. Made by NEXTEON LLC for iPhone. An Apple Music subscription is required.">
+  <meta name="theme-color" content="#090a0e">
+  <title>RECORDS | MP3 Player - By NEXTEON LLC</title>
+  <meta name="description" content="Browse your Apple Music library with a classic click wheel in RECORDS. Made by NEXTEON LLC for iPhone. An Apple Music subscription is required.">
   <link rel="canonical" href="https://nexteonlabs.com/records/">
-  <meta property="og:title" content="Records | MP3 Player by NEXTEON">
+  <meta property="og:title" content="RECORDS | MP3 Player by NEXTEON">
   <meta property="og:description" content="A pocket MP3 player for your Apple Music library.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nexteonlabs.com/records/">
@@ -23,53 +23,49 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/site-header.css">
   <link rel="stylesheet" href="/site-footer.css">
-  <link rel="stylesheet" href="/records/pocket.css">
+  <link rel="stylesheet" href="/records/pocket.css?v=studio2">
   <script src="/site-header.js" defer></script>
   <script src="/site-footer.js" defer></script>
-  <script src="/records/pocket.js" defer></script>
+  <script src="/records/pocket.js?v=studio2" defer></script>
 </head>
 <body class="album">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="nex-site-header"><nav class="nex-header navbar" aria-label="Main navigation">
     <a class="nex-logo" href="/" aria-label="NEXTEON home">NEXTEON<sup>TM</sup></a>
-    <div class="nex-links"><a class="nex-desktop-link" href="/#about">About</a><a href="/products/">Products</a><a class="nex-desktop-link" href="/start-project/">Work with us</a><a class="nex-download" href="https://apps.apple.com/us/app/records-mp3-player/id6762038125" target="_blank" rel="noopener noreferrer">Get Records</a></div>
+    <div class="nex-links"><a class="nex-desktop-link" href="/#about">About</a><a href="/products/">Products</a><a class="nex-desktop-link" href="/start-project/">Work with us</a><a class="nex-download" href="https://apps.apple.com/us/app/records-mp3-player/id6762038125" target="_blank" rel="noopener noreferrer">Get RECORDS</a></div>
   </nav></header>
   <main id="main" class="records-main">
     <div class="shell">
-      <div class="mast"><b>Records</b><span>Pocket music player</span><span>iPhone</span></div>
       <div class="hero">
         <div class="intro">
-          <h1>Play it like<br><em>it’s 2005.</em></h1>
-          <p>Records turns your iPhone into a classic MP3 player. Spin through your Apple Music library, flip through album covers, and listen offline with your downloads.</p>
-          <a class="download" target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/us/app/records-mp3-player/id6762038125">Get Records for iPhone <svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
-          <div class="finishes" role="group" aria-label="Preview player finishes">
-            <div id="colors"></div><output id="finish">Silver</output>
-          </div>
+          <h1><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/41/db/8e/41db8e10-695d-7d56-2a41-783a5653f306/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" alt="" width="64" height="64">RECORDS</h1>
+          <p class="headline">Back to the<br><em>click wheel.</em></p>
+          <p class="description">Spin through your Apple Music library and your own MP3 files with a classic click wheel. Flip through album covers, skip to the chorus, and listen offline.</p>
+          <a class="download" target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/us/app/records-mp3-player/id6762038125">Download for iPhone <svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
         </div>
-        <section class="stage" aria-label="Interactive Records demo">
+        <div class="stage" aria-hidden="true">
+          <canvas id="waves" aria-hidden="true"></canvas>
           <div class="player">
             <div class="screen">
-              <div class="status"><span id="state"></span><b id="heading">Now Playing</b><i></i></div>
+              <div class="status"><span id="state">▶︎</span><b id="heading">Now Playing</b><i></i></div>
               <div id="playing">
                 <div class="song">
                   <div class="cover" aria-hidden="true"><i></i></div>
-                  <div aria-live="polite"><strong id="track">Pacific Drive</strong><span id="artist">Records Radio</span><small id="count">1 of 3</small></div>
+                  <div><strong id="track">Pacific Drive</strong><span id="artist">RECORDS Radio</span><small id="count">1 of 3</small></div>
                 </div>
-                <progress max="24" value="0" aria-label="Demo progress"></progress>
-                <div class="clock"><span id="elapsed">0:00</span><span>0:24</span></div>
+                <progress max="24" value="9"></progress>
+                <div class="clock"><span id="elapsed">0:09</span><span>0:24</span></div>
               </div>
-              <div id="library" hidden></div>
             </div>
-            <div class="wheel" role="group" aria-label="Click wheel. Drag in a circle to seek or browse songs.">
-              <button id="menu" aria-expanded="false" aria-controls="library">Menu</button>
-              <button id="previous" aria-label="Previous track"><svg viewBox="0 0 24 16"><path d="M1 2h2v12H1zM3 8l10-6v12zm10 0 10-6v12z"/></svg></button>
-              <button id="next" aria-label="Next track"><svg viewBox="0 0 24 16"><path d="M1 2h2v12H1zM3 8l10-6v12zm10 0 10-6v12z"/></svg></button>
-              <button id="play" aria-label="Play demo"><svg viewBox="0 0 24 16"><path d="M2 2l10 6-10 6zm12 0h3v12h-3zm5 0h3v12h-3z"/></svg></button>
-              <button id="select" aria-label="Select or play"></button>
+            <div class="wheel">
+              <span id="menu">Menu</span>
+              <span id="previous"><svg viewBox="0 0 24 16"><path d="M1 2h2v12H1zM3 8l10-6v12zm10 0 10-6v12z"/></svg></span>
+              <span id="next"><svg viewBox="0 0 24 16"><path d="M1 2h2v12H1zM3 8l10-6v12zm10 0 10-6v12z"/></svg></span>
+              <span id="play"><svg viewBox="0 0 24 16"><path d="M2 2l10 6-10 6zm12 0h3v12h-3zm5 0h3v12h-3z"/></svg></span>
+              <span id="select"></span>
             </div>
           </div>
-          <p class="hint" id="hint">Press play, then spin the wheel to seek.</p>
-        </section>
+        </div>
       </div>
       <nav class="details" aria-label="RECORDS information">
         <span>Your settings stay on your iPhone. No NEXTEON account required.</span>

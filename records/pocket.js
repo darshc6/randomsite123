@@ -1,150 +1,69 @@
 (() => {
-  const byId = id => document.getElementById(id);
-  const wheel = document.querySelector('.wheel');
-  const finishes = {Silver:'#c3c6cb',Graphite:'#434549',Crimson:'#c62c41',Bubblegum:'#f48fb6',Sky:'#69adeb',Lime:'#b3d95a'};
-  for (const [name,color] of Object.entries(finishes)) {
-    const button = document.createElement('button');
-    button.setAttribute('aria-label',name);
-    button.title = name;
-    button.style.setProperty('--metal',color);
-    button.setAttribute('aria-pressed',name === 'Silver');
-    button.onclick = () => {
-      document.querySelector('.player').style.setProperty('--metal',color);
-      byId('finish').textContent = name;
-      for (const swatch of byId('colors').children) swatch.setAttribute('aria-pressed',swatch === button);
-    };
-    byId('colors').append(button);
+  let visible = true;
+  const player = document.querySelector('.player');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const finishes = ['#305be6','#c4c9d0','#555765','#df4570','#72bbeb','#ba62ef'];
+  let finish = finishes[0];
+  let remaining = finishes.slice(1);
+  function shuffleFinish() {
+    if (reduced.matches || document.hidden || !visible) return;
+    if (!remaining.length) remaining = finishes.slice();
+    const choices = remaining.filter(color => color !== finish);
+    finish = choices[Math.floor(Math.random() * choices.length)];
+    remaining.splice(remaining.indexOf(finish), 1);
+    player.style.setProperty('--metal', finish);
   }
-  const tracks = [
-    ['Pacific Drive',[50,57,62,66,69,66,62,57], [0,-3,-5,-7]],
-    ['Night Shift',[45,52,60,64,67,60,64,52], [0,3,-2,-5]],
-    ['Lime Soda',[53,65,60,69,60,65,72,67], [0,2,-5,0]]
-  ];
-  let index = 0, selected = 0, library = false, playing = false;
-  let audio, bus, timer, offset = 0, start = 0, beat = 0;
-  // Schedule a short original arpeggio and bass line on the audio clock.
-  function tone(note, at, duration, volume, wave) {
-    const osc = audio.createOscillator(), envelope = audio.createGain();
-    osc.type = wave;
-    osc.frequency.value = 440 * 2 ** ((note-69)/12);
-    envelope.gain.setValueAtTime(0,at);
-    envelope.gain.linearRampToValueAtTime(volume,at+.014);
-    envelope.gain.exponentialRampToValueAtTime(.0001,at+duration);
-    osc.connect(envelope).connect(bus);
-    osc.start(at);
-    osc.stop(at+duration);
-  }
-  function tick() {
-    offset = audio.currentTime-start;
-    if (offset >= 24) { choose(index+1); return; }
-    while (beat < 96 && beat*.25 < offset+.12) {
-      const [,notes,changes] = tracks[index];
-      const shift = changes[Math.floor(beat/8)%4];
-      const at = Math.max(audio.currentTime,start+beat*.25);
-      tone(notes[beat%8]+shift,at,.68,.09,index === 1?'triangle':'sine');
-      if (beat%4 === 0) tone(notes[0]+shift-12,at,.94,.13,'sine');
-      beat++;
-    }
-    byId('elapsed').textContent = '0:'+String(Math.floor(offset)).padStart(2,'0');
-    document.querySelector('progress').value = offset;
-  }
-  function restart() {
-    clearInterval(timer);
-    if (bus) bus.gain.setTargetAtTime(0,audio.currentTime,.008);
-    if (playing) {
-      bus = audio.createGain();
-      bus.connect(audio.destination);
-      start = audio.currentTime-offset;
-      beat = Math.ceil(offset*4);
-      tick();
-      timer = setInterval(tick,45);
-    }
-    render();
-  }
-  function toggle() {
-    if (!audio) audio = new AudioContext();
-    if (audio.state === 'suspended') audio.resume();
-    playing = !playing;
-    restart();
-  }
-  function choose(i) {
-    selected = index = (i+tracks.length)%tracks.length;
-    library = false;
-    offset = 0;
-    restart();
-  }
-  tracks.forEach(([title],i) => {
-    const row = document.createElement('button');
-    row.textContent = title;
-    row.onclick = () => { choose(i); byId('select').focus({preventScroll:true}); };
-    byId('library').append(row);
-  });
-  function render() {
-    byId('library').hidden = !library;
-    byId('playing').hidden = library;
-    byId('menu').setAttribute('aria-expanded',library);
-    byId('heading').textContent = library?'Demo tracks':'Now Playing';
-    byId('state').textContent = playing?'▶︎':'Ⅱ';
-    byId('play').setAttribute('aria-label',playing?'Pause demo':'Play demo');
-    byId('track').textContent = tracks[index][0];
-    byId('count').textContent = (index+1)+' of '+tracks.length;
-    document.querySelector('.cover').dataset.song = index;
-    Array.from(byId('library').children).forEach((b,i)=>b.setAttribute('aria-current',i===selected));
-    document.querySelector('progress').value = offset;
-    byId('elapsed').textContent = '0:'+String(Math.floor(offset)).padStart(2,'0');
-    byId('hint').textContent = library?'Spin to browse. Press the center to select.':playing?'Spin to seek. Press Menu for more tracks.':'Press play, then spin the wheel to seek.';
-  }
-  function turn(step) {
-    if (library) {
-      selected = (selected+step+tracks.length)%tracks.length;
-      render();
-    } else {
-      offset = Math.min(23.75,Math.max(0,offset+step));
-      restart();
+  setInterval(shuffleFinish, 3500);
+
+  const canvas = document.getElementById('waves');
+  const ctx = canvas.getContext('2d');
+  let frame, phase = 0, lastFrame = 0;
+  function draw(now=0) {
+    const active = !reduced.matches && !document.hidden && visible;
+    if (active) frame = requestAnimationFrame(draw);
+    if (active && now && now-lastFrame < 40) return;
+    if (active) phase += .012;
+    lastFrame = now;
+    const w=canvas.width, h=canvas.height;
+    ctx.clearRect(0,0,w,h);
+    ctx.globalCompositeOperation='lighter';
+    const gradient = ctx.createLinearGradient(0,0,w,0);
+    gradient.addColorStop(0,'#264ddd');
+    gradient.addColorStop(.32,'#479dff');
+    gradient.addColorStop(.52,'#214cff');
+    gradient.addColorStop(.72,'#657aff');
+    gradient.addColorStop(1,'#1f45ee');
+    ctx.strokeStyle=gradient;
+    ctx.lineWidth=Math.max(.9,w/1420);
+    for(let j=0;j<58;j++){
+      const t=j/57;
+      ctx.beginPath();
+      ctx.globalAlpha=.25+.36*Math.sin(t*Math.PI);
+      for(let i=0;i<=200;i++){
+        const x=i/200;
+        const amp=.12+.14*Math.sin(3.14*x);
+        const wave=Math.sin(x*11+t*4.6+phase)*Math.cos(x*4-t*2+phase*.28);
+        const y=.51+amp*wave+.084*Math.sin(19*x-t*4.3-phase*.65)+.16*(t-.5);
+        ctx.lineTo(x*w,y*h);
+      }
+      ctx.stroke();
     }
   }
-  byId('menu').onclick = () => { library = !library; selected=index; render(); };
-  byId('play').onclick = toggle;
-  byId('select').onclick = () => library?choose(selected):toggle();
-  byId('previous').onclick = () => library?turn(-1):choose(index-1);
-  byId('next').onclick = () => library?turn(1):choose(index+1);
-  wheel.onkeydown = e => {
-    if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)) {
-      e.preventDefault();
-      turn(['ArrowUp','ArrowLeft'].includes(e.key)?-1:1);
-    }
-  };
-  let pointer, angle, rotation, dragged;
-  function position(e) {
-    const r = wheel.getBoundingClientRect();
-    return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2);
+  function redraw() {
+    cancelAnimationFrame(frame);
+    draw();
   }
-  wheel.onpointerdown = e => {
-    dragged = false;
-    if (!e.isPrimary || e.target === byId('select')) return;
-    (e.target.closest('button') || wheel).setPointerCapture(e.pointerId);
-    pointer = e.pointerId;
-    angle = position(e);
-    rotation = 0;
-  };
-  wheel.onpointermove = e => {
-    if (pointer !== e.pointerId) return;
-    const next = position(e), delta = next-angle;
-    rotation += Math.atan2(Math.sin(delta),Math.cos(delta));
-    angle = next;
-    const threshold = library ? .7 : .32;
-    while (Math.abs(rotation)>=threshold) {
-      dragged = true;
-      const step = Math.sign(rotation);
-      turn(step);
-      rotation -= step*threshold;
-    }
-  };
-  wheel.onpointerup = wheel.onpointercancel = () => { pointer = null; };
-  wheel.addEventListener('click',e => {
-    if (dragged && e.detail && e.target !== byId('select')) e.stopPropagation();
-    dragged = false;
-  },true);
-  window.addEventListener('pagehide',()=>{ if (playing) { playing=false; restart(); } });
-  render();
+  function resize() {
+    const ratio=Math.min(devicePixelRatio,2);
+    canvas.width=canvas.clientWidth*ratio;
+    canvas.height=canvas.clientHeight*ratio;
+    redraw();
+  }
+  new ResizeObserver(resize).observe(canvas);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    redraw();
+  }).observe(canvas);
+  document.addEventListener('visibilitychange', redraw);
+  reduced.addEventListener('change', redraw);
 })();
