@@ -158,6 +158,18 @@
       .contact-actions .button { width:100%; }
       .contact-form-panel { width:calc(100% + 50px); margin:24px -25px 0; border-radius:0; }
     }
+    .section-toggle { display:flex; align-items:center; justify-content:space-between; width:100%; min-height:64px; background:none; border:0; padding:0; font:inherit; letter-spacing:inherit; color:inherit; cursor:pointer; }
+    .section-toggle::after { content:""; width:18px; height:18px; margin-right:4px; background:linear-gradient(var(--blue),var(--blue)) center/100% 2px no-repeat,linear-gradient(var(--blue),var(--blue)) center/2px 100% no-repeat; transition:background-size .2s ease; }
+    .section-toggle[aria-expanded="true"]::after { background-size:100% 2px,2px 0; }
+    .process-grid[hidden] { display:none; }
+    @media (max-width:720px) {
+      .process.foldable,.beliefs.foldable { padding:0; border-bottom:1px solid var(--line); }
+      .beliefs.foldable { margin-bottom:30px; }
+      .foldable h2 { margin:0; font-size:1.3rem; }
+      .foldable .process-grid { padding-bottom:22px; }
+      .foldable dl { border-top-color:var(--line); }
+      .foldable dl div:last-child { border-bottom:0; }
+    }
     @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation:none!important; transition:none!important; } }
   </style>
 </head>
@@ -267,13 +279,43 @@
   </main>
   <footer class="nex-site-footer" id="site-footer">
     <div class="nex-footer-grid">
-      <div class="nex-footer-brand"><div class="nex-footer-logo-zone"><a class="nex-footer-logo" href="/" aria-label="NEXTEON home"><span class="nex-footer-wordmark" data-wordmark="NEXTEON">NEXTEON</span><sup>TM</sup></a></div><a class="nex-footer-email" href="mailto:nxteon@gmail.com">nxteon@gmail.com</a></div>
+      <div class="nex-footer-brand"><div class="nex-footer-logo-zone"><a class="nex-footer-logo" href="/" aria-label="NEXTEON home"><span class="nex-footer-wordmark" data-wordmark="NEXTEON">NEXTEON</span><sup>TM</sup></a></div></div>
       <div class="nex-footer-col"><h2>Locations</h2><p>New York, NY</p><p>Los Angeles, CA</p></div>
-      <div class="nex-footer-col"><h2>Legal</h2><a href="#">Accessibility Statement</a><a href="#">Privacy Policy</a></div>
+      <div class="nex-footer-col">
+        <h2>More</h2>
+        <a href="#contact">Contact</a>
+        <button type="button" disabled title="Coming soon">Legal</button>
+      </div>
     </div>
     <div class="nex-footer-bottom">© 2026 by NEXTEON LLC</div>
   </footer>
   <script>
+    const phone = window.matchMedia('(max-width:720px)');
+    for (const id of ['process', 'beliefs']) {
+      const title = document.getElementById(id + '-title');
+      const body = title.nextElementSibling;
+      body.id = id + '-content';
+      const label = title.textContent;
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'section-toggle';
+      toggle.textContent = label;
+      toggle.setAttribute('aria-controls', body.id);
+      let expanded = false;
+      function updateSection() {
+        title.parentElement.classList.toggle('foldable', phone.matches);
+        title.replaceChildren(phone.matches ? toggle : label);
+        body.hidden = phone.matches && !expanded;
+        toggle.setAttribute('aria-expanded', String(expanded));
+      }
+      toggle.addEventListener('click', () => {
+        expanded = !expanded;
+        body.hidden = !expanded;
+        toggle.setAttribute('aria-expanded', String(expanded));
+      });
+      phone.addEventListener('change', updateSection);
+      updateSection();
+    }
     const tabs = Array.from(document.querySelectorAll('.path-tab'));
     const panels = Array.from(document.querySelectorAll('.path-panel'));
     function selectPath(tab, focus = false) {
