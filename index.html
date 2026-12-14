@@ -720,76 +720,50 @@
     }
 
 
-    /* ===== MARQUEE ===== */
-
+    /* The moving surface includes the unlit pixels so every glyph stays aligned. */
     .innovation-section {
-      padding:
-        6rem
-        0;
-
-      background: var(--text-main);
-
-      color: white;
-
-      transform:
-        skewY(-2deg);
-
-      margin:
-        5rem
-        0;
+      --pitch:clamp(5px,.61vw,10px);
+      --cycle:calc(var(--pitch) * 190);
+      position:relative;
+      overflow:hidden;
+      margin:clamp(1.6rem,3vw,3.5rem) 0;
+      transform:skewY(-2deg);
+      background:var(--accent-primary);
+      color:white;
+      box-shadow:inset 0 0 0 1px #002690;
     }
-
-    .innovation-inner {
-      transform:
-        skewY(2deg);
+    .innovation-section::after {
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      background:linear-gradient(#00145880,transparent 19%,transparent 81%,#00145880);
+      border-block:3px solid #092477;
     }
-
-    .marquee {
-      display: flex;
-
-      white-space: nowrap;
-
-      overflow: hidden;
+    .innovation-message {
+      display:block;
+      padding:1.35em 1em;
+      text-align:center;
+      font:700 clamp(1.15rem,3vw,3rem)/1.3 'Space Mono',monospace;
+      text-wrap:balance;
+      text-transform:uppercase;
     }
-
-    .marquee-text {
-      font-size: 5rem;
-
-      font-weight: 800;
-
-      text-transform: uppercase;
-
-      padding-right: 4rem;
-
-      animation:
-        slide
-        15s
-        linear
-        infinite;
-
-      display: flex;
-
-      align-items: center;
-
-      gap: 2rem;
-    }
-
-    .marquee-text svg {
-      color: var(--accent-secondary);
-    }
-
-    @keyframes slide {
-      0% {
-        transform:
-          translateX(0);
+    @media (prefers-reduced-motion:no-preference) {
+      .innovation-section::before {
+        content:"";
+        display:block;
+        width:calc(100% + var(--cycle));
+        height:calc(var(--pitch) * 17);
+        background:url('/innovation-lcd.svg') repeat-x 0 50% / var(--cycle) 100%;
+        animation:lcd-scroll 19s linear infinite;
       }
-
-      100% {
-        transform:
-          translateX(-100%);
-      }
+      .innovation-message {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0}
+      .innovation-section:hover::before {animation-play-state:paused}
     }
-
+    @keyframes lcd-scroll {to {transform:translateX(calc(-1 * var(--cycle)))}}
+    @media (max-width:600px) {
+      .innovation-section {transform:skewY(-1.2deg)}
+    }
 
     /* ===== WORK WITH US ===== */
     .studio-section { max-width:1200px; margin:0 auto; padding:3.3rem 2rem 6rem; position:relative; z-index:5; }
@@ -1381,29 +1355,6 @@
         line-height: 1.62;
       }
 
-      .innovation-section {
-        margin:
-          3rem
-          0;
-
-        padding:
-          4rem
-          0;
-      }
-
-      .marquee-text {
-        font-size:
-          clamp(
-            3rem,
-            10vw,
-            4rem
-          );
-
-        gap: 1.25rem;
-
-        padding-right: 2rem;
-      }
-
       .footer {
         padding:
           4rem
@@ -1612,28 +1563,6 @@
         margin-bottom: 1.8rem;
       }
 
-      .innovation-section {
-        transform:
-          skewY(-1.2deg);
-
-        margin:
-          2rem
-          0;
-
-        padding:
-          3.25rem
-          0;
-      }
-
-      .innovation-inner {
-        transform:
-          skewY(1.2deg);
-      }
-
-      .marquee-text {
-        font-size: 2.65rem;
-      }
-
       .footer-container {
         grid-template-columns:
           1fr;
@@ -1703,6 +1632,27 @@
   <link rel="stylesheet" href="/site-header.css">
   <script src="/site-header.js" defer></script>
   <link rel="stylesheet" href="/site-footer.css">
+  <script defer src="/about-globe.js"></script>
+  <style>
+    #about.section-container {padding-block:clamp(16px,2vw,32px) 12px;margin-top:var(--about-offset,0);scroll-margin-top:-22px}
+    #about .retro-panel {max-width:none;grid-template-columns:1.65fr 1fr;gap:5%}
+    #about h2 {display:inline-block;font-size:clamp(2rem,3.8vw,3.5rem);letter-spacing:-.04em;margin:0 0 18px}
+    #about h3 {display:inline-block;font-size:.88rem;font-weight:400;text-transform:none;letter-spacing:0;margin:0 0 0 12px}
+    #about h3::before {content:"//";margin-right:10px;color:#6989e9}
+    #about p {font:400 clamp(1rem,1.4vw,1.16rem)/1.5 Outfit,sans-serif;color:#39404d;margin:0 0 23px;text-wrap:pretty}
+    #about .cta-button {padding:14px 24px;font-size:.95rem}
+    #about-globe {width:100%;height:auto;display:block}
+    @media(max-width:850px) {
+      #about .retro-panel {grid-template-columns:1fr;position:relative}
+      #about-globe {position:absolute;right:0;top:-10px;width:84px}
+      #about h2 {font-size:clamp(1.7rem,7vw,2.1rem);margin:5px 0 20px}
+      #about h3 {font-size:.75rem;margin-left:4px}
+      #about p {font-size:.98rem;margin-bottom:18px}
+      #about .cta-row {display:flex;gap:8px}
+      #about .cta-button {width:auto;font-size:.86rem;padding:12px 14px;gap:6px;min-height:44px}
+    }
+    @media(max-width:380px){#about-globe{width:66px;top:-3px}#about .cta-button{padding:12px 9px;font-size:.8rem}}
+  </style>
 </head>
 
 
@@ -1878,62 +1828,15 @@
 
       </div>
 
+      <canvas id="about-globe" width="840" height="560" aria-hidden="true"></canvas>
     </div>
 
   </section>
 
 
-  <!-- MARQUEE -->
-
-  <section class="innovation-section">
-
-    <div class="innovation-inner">
-
-      <div class="marquee">
-
-        <div class="marquee-text">
-
-          THERE'S NEVER ENOUGH INNOVATION
-
-          <i
-            data-lucide="zap"
-            fill="currentColor"
-          ></i>
-
-          THERE'S NEVER ENOUGH INNOVATION
-
-          <i
-            data-lucide="zap"
-            fill="currentColor"
-          ></i>
-
-        </div>
-
-
-        <div class="marquee-text">
-
-          THERE'S NEVER ENOUGH INNOVATION
-
-          <i
-            data-lucide="zap"
-            fill="currentColor"
-          ></i>
-
-          THERE'S NEVER ENOUGH INNOVATION
-
-          <i
-            data-lucide="zap"
-            fill="currentColor"
-          ></i>
-
-        </div>
-
-      </div>
-
-    </div>
-
+  <section class="innovation-section" id="innovation">
+    <span class="innovation-message">There's never enough innovation</span>
   </section>
-
 
   <!-- WORK WITH US -->
   <section id="work-with-us" class="studio-section" aria-labelledby="studio-title">
