@@ -726,7 +726,7 @@
       --cycle:calc(var(--pitch) * 190);
       position:relative;
       overflow:hidden;
-      margin:clamp(1.6rem,3vw,3.5rem) 0;
+      margin:5rem 0;
       transform:skewY(-2deg);
       background:var(--accent-primary);
       color:white;
@@ -1182,6 +1182,7 @@
 
 
     @media (max-width: 900px) {
+      .innovation-section {margin:3rem 0}
 
       .work-section {
         padding:
@@ -1467,6 +1468,7 @@
 
 
     @media (max-width: 640px) {
+      .innovation-section {margin:2rem 0}
 
       html {
         scroll-padding-top: 88px;
@@ -1634,21 +1636,15 @@
   <link rel="stylesheet" href="/site-footer.css">
   <script defer src="/about-globe.js"></script>
   <style>
-    #about.section-container {padding-block:clamp(64px,6vw,104px) clamp(64px,5.5vw,96px);margin-top:var(--about-offset,0);scroll-margin-top:-22px}
     #about .retro-panel {max-width:none;grid-template-columns:1.65fr 1fr;gap:6%}
-    #about h2 {display:inline-block;font-size:clamp(2rem,3.8vw,3.5rem);letter-spacing:-.04em;margin:0 0 25px}
-    #about h3 {display:inline-block;font-size:.88rem;font-weight:400;text-transform:none;letter-spacing:0;margin:0 0 0 12px}
-    #about h3::before {content:"//";margin-right:10px;color:#6989e9}
-    #about p {font:400 clamp(1rem,1.4vw,1.16rem)/1.65 Outfit,sans-serif;color:#39404d;margin:0 0 32px;text-wrap:pretty}
-    #about .cta-button {padding:14px 24px;font-size:.95rem}
+    #about h2 {font-size:clamp(2rem,3.8vw,3.5rem);letter-spacing:-.04em}
+    #about h3 {text-transform:none}
+    #about p {color:#39404d;text-wrap:pretty}
     #about-globe {width:100%;height:auto;display:block}
     @media(max-width:850px) {
-      #about.section-container {padding-block:36px 42px}
       #about .retro-panel {grid-template-columns:1fr;position:relative}
       #about-globe {position:absolute;right:0;top:-10px;width:84px}
-      #about h2 {font-size:clamp(1.7rem,7vw,2.1rem);margin:5px 0 20px}
-      #about h3 {font-size:.75rem;margin-left:4px}
-      #about p {font-size:.98rem;line-height:1.58;margin-bottom:23px}
+      #about h2 {font-size:clamp(1.7rem,7vw,2.1rem);margin:5px 0 8px}
       #about .cta-row {display:flex;gap:8px}
       #about .cta-button {width:auto;font-size:.86rem;padding:12px 14px;gap:6px;min-height:44px}
     }
