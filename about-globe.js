@@ -3,17 +3,8 @@
   const ctx = canvas.getContext('2d');
   const reduce = matchMedia('(prefers-reduced-motion:reduce)');
   const section = document.querySelector('#about');
-  // Trim only the unused space below the sticky hero, even after fonts reflow.
-  const hero = document.querySelector('.hero-stage');
-  const actions = hero.querySelector('.cta-container');
-  const spacing = new ResizeObserver(() => {
-    const gap = hero.clientHeight - actions.offsetTop - actions.offsetHeight;
-    section.style.setProperty('--about-offset', Math.min(0, 48 - gap) + 'px');
-  });
-  spacing.observe(hero);
-  for (const child of hero.children) spacing.observe(child);
-
-  let target = 0, yaw = 0, frame;
+  let pointer = 0, yaw = 0, frame = 0, lastTime = 0;
+  let visible = false;
   const tau = 2*Math.PI;
 
   function paint(){
@@ -64,20 +55,54 @@
     ctx.fill();
     ctx.restore();
   }
-  function ease(){
-    yaw+=(target-yaw)*.1;
+  // Turn half a revolution while the globe crosses the viewport.
+  function scrollAngle(){
+    const box = canvas.getBoundingClientRect();
+    const progress = (innerHeight - box.top) / (innerHeight + box.height);
+    return Math.PI * (Math.max(0, Math.min(1, progress)) - .5);
+  }
+
+  function update(time){
+    frame = 0;
+    const target = scrollAngle() + pointer;
+    const elapsed = lastTime ? time - lastTime : 16;
+    lastTime = time;
+    yaw += (target - yaw) * (1 - Math.exp(-elapsed / 100));
+    if(Math.abs(target - yaw) > .001) schedule();
+    else {
+      yaw = target;
+      lastTime = 0;
+    }
     paint();
-    frame=Math.abs(yaw-target)>.001 ? requestAnimationFrame(ease) : 0;
   }
-  function move(value){
-    target=value;
-    if(!frame) frame=requestAnimationFrame(ease);
+
+  function schedule(){
+    if(visible && !reduce.matches && !frame) frame = requestAnimationFrame(update);
   }
-  section.addEventListener('pointermove',e=>{
-    if(reduce.matches || e.pointerType==='touch') return;
-    const box=section.getBoundingClientRect();
-    move(((e.clientX-box.left)/box.width-.5)*1.8);
+
+  function sync(){
+    cancelAnimationFrame(frame);
+    frame = lastTime = pointer = 0;
+    yaw = reduce.matches ? 0 : scrollAngle();
+    paint();
+  }
+
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  }, {rootMargin:'80px'}).observe(canvas);
+  window.addEventListener('scroll', schedule, {passive:true});
+  window.addEventListener('resize', schedule);
+  reduce.addEventListener('change', sync);
+  section.addEventListener('pointermove', e => {
+    if(reduce.matches || e.pointerType === 'touch') return;
+    const box = section.getBoundingClientRect();
+    pointer = ((e.clientX - box.left) / box.width - .5) * 1.8;
+    schedule();
   });
-  section.addEventListener('pointerleave',()=>move(0));
-  paint();
+  section.addEventListener('pointerleave', () => {
+    pointer = 0;
+    schedule();
+  });
+  sync();
 })();
